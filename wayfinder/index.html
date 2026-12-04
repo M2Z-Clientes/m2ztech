@@ -262,6 +262,29 @@ h1,h2,h3,h4{font-family:var(--f-tit);line-height:1.15;letter-spacing:-.01em}
 
 
 
+
+/* ===== v7: landing page ===== */
+.lp-hero .hero-in{align-items:start}
+.lp-hero .h1{font-size:52px}
+.lp-trust{margin-top:24px;font-size:14px;color:rgba(255,255,255,.66);padding-top:20px;border-top:1px solid rgba(255,255,255,.14);max-width:52ch}
+.site.b .lp-hero .h1{font-size:52px;max-width:none}
+.site.b .lp-hero .hero-in{grid-template-columns:1.05fr .95fr}
+.graf .cmp th,.graf .cmp td{border-color:rgba(255,255,255,.14)}
+.graf .cmp thead th{color:rgba(255,255,255,.6)}
+.graf .cmp thead th:last-child{color:#fff}
+.graf .cmp td:nth-child(2){color:rgba(255,255,255,.62)}
+.site .graf .cmp td:last-child{background:#3a3e3f;color:#fff;box-shadow:inset 3px 0 0 #fff}
+.fit{list-style:none;border-top:1px solid var(--line)}
+.fit li{border-bottom:1px solid var(--line)}
+.fit label{display:flex;gap:16px;align-items:center;padding:20px 0;cursor:pointer;font-size:17px;min-height:44px}
+.fit input{width:22px;height:22px;accent-color:#000;flex:none}
+.site.b .fit,.site.b .fit li{border-color:rgba(255,255,255,.14)}
+.site.b .fit input{accent-color:#fff}
+.fit-r{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 0;border-bottom:0!important;font-family:var(--f-tit);font-weight:600}
+.fit-r .btn[hidden]{display:none}
+@container (max-width:1080px){.site.b .lp-hero .hero-in{grid-template-columns:1fr}}
+@container (max-width:640px){.lp-hero .h1,.site.b .lp-hero .h1{font-size:34px}.fit label{font-size:15.5px}.fit-r .btn{width:100%;justify-content:center}}
+
 /* ===== v6: melhore (logo, simulador, como começar) ===== */
 .logo span{color:var(--laranja);font-size:19px;font-weight:600;letter-spacing:0;margin-left:-5px}
 .sim{border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px;background:#fff}
@@ -619,6 +642,19 @@ function form(origem){
 }
 
 /* ================== Páginas ================== */
+function simBlock(cta){return `<section class="sec cl" id="simule"><div class="wrap split">
+  <div class="sticky rv">${eb('Simule')}<h2 class="h2">Quanto da sua compra pode <span class="km">ficar na sua margem</span></h2><p class="lead" style="margin-top:16px">Arraste para o valor que a sua empresa compra por ano, no mercado interno, do produto que pensa em importar.</p></div>
+  <div class="sim rv">
+    <label for="sim-r" class="sim-l">Compra anual do produto</label>
+    <output id="sim-v" class="sim-v">R$ 1.200.000</output>
+    <input type="range" id="sim-r" min="200000" max="10000000" step="100000" value="1200000" aria-describedby="sim-n">
+    <div class="sim-scale"><span>R$ 200 mil</span><span>R$ 10 milhões</span></div>
+    <div class="sim-out"><span>Redução de referência, com a média de até 30%</span><b id="sim-e">até R$ 360.000 por ano</b></div>
+    <p class="sim-n" id="sim-n">Conta ilustrativa com a redução média de até 30% informada pela Wayfinder. O valor do seu caso sai no diagnóstico gratuito, com o custo real em reais.</p>
+    <a href="${cta}" class="btn btn-p">Calcular o meu caso no diagnóstico ${I.seta}</a>
+  </div>
+</div></section>`}
+
 const P = {};
 P.home = () => `
 <section class="hero dark"><div class="wrap hero-in">
@@ -672,18 +708,7 @@ P.home = () => `
   <div class="actions"><a href="#/sobre" class="btn btn-g">Conheça a Wayfinder ${I.seta}</a></div></div>
 </div></section>
 
-<section class="sec cl" id="simule"><div class="wrap split">
-  <div class="sticky rv">${eb('Simule')}<h2 class="h2">Quanto da sua compra pode <span class="km">ficar na sua margem</span></h2><p class="lead" style="margin-top:16px">Arraste para o valor que a sua empresa compra por ano, no mercado interno, do produto que pensa em importar.</p></div>
-  <div class="sim rv">
-    <label for="sim-r" class="sim-l">Compra anual do produto</label>
-    <output id="sim-v" class="sim-v">R$ 1.200.000</output>
-    <input type="range" id="sim-r" min="200000" max="10000000" step="100000" value="1200000" aria-describedby="sim-n">
-    <div class="sim-scale"><span>R$ 200 mil</span><span>R$ 10 milhões</span></div>
-    <div class="sim-out"><span>Redução de referência, com a média de até 30%</span><b id="sim-e">até R$ 360.000 por ano</b></div>
-    <p class="sim-n" id="sim-n">Conta ilustrativa com a redução média de até 30% informada pela Wayfinder. O valor do seu caso sai no diagnóstico gratuito, com o custo real em reais.</p>
-    <a href="#/contato" class="btn btn-p">Calcular o meu caso no diagnóstico ${I.seta}</a>
-  </div>
-</div></section>
+${simBlock('#/contato')}
 
 <section class="sec graf"><div class="wrap">
   <div class="rv">${eb('Como começar')}<h2 class="h2">Quatro passos, <span class="k">sem enrolação</span></h2></div>
@@ -741,15 +766,41 @@ P.contato = () => ph('Contato','Contato','Comece pelo <span class="k">diagnósti
   <p style="margin-top:28px"><b>E-mail</b><br><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></p><p style="margin-top:12px"><b>Endereço</b><br>${CONFIG.endereco}</p></div>
   ${form('/contato')}</div></section>`;
 P['lp-reducao-de-custo'] = () => `
-<section class="hero dark"><div class="wrap hero-in">
-  <div>${eb('Importação estruturada')}<h1 class="h1">Importando direto, empresas reduzem em média <em class="k">até 30%</em> do custo do produto</h1>
-  <p class="lead" style="margin-top:24px">Sem saber nada de importação. A Wayfinder negocia com o fornecedor, calcula o custo em reais e conduz a operação até a sua porta.</p>
-  <ul class="hero-checks"><li>${I.ok}Sem equipe interna</li><li>${I.ok}+50 parceiros homologados</li><li>${I.ok}Custo projetado em reais</li></ul></div>
+<section class="hero dark lp-hero"><div class="wrap hero-in">
+  <div>${eb('Importação estruturada · BPO de importação')}<h1 class="h1">Importando direto, empresas reduzem em média <em class="k">até 30%</em> do custo do produto</h1>
+  <p class="lead" style="margin-top:24px">Sua empresa pode importar sem saber nada de importação. A Wayfinder negocia com o fornecedor, projeta o custo em reais e conduz a operação até a sua porta.</p>
+  <ul class="hero-checks"><li>${I.ok}Sem montar equipe interna</li><li>${I.ok}+50 parceiros homologados</li><li>${I.ok}Custo projetado em reais antes de decidir</li></ul>
+  <p class="lp-trust">Diagnóstico gratuito e sem compromisso. A equipe retorna para marcar a conversa.</p></div>
   <div id="form">${form('/lp-reducao-de-custo')}</div>
 </div></section>
-<section class="sec graf"><div class="wrap split"><div class="sticky">${eb('O problema')}<h2 class="h2">Comprar no mercado interno é pagar a margem de <span class="k">todos os intermediários</span></h2></div><ul class="dores">${DORES.slice(0,4).map((d,i)=>`<li><i>${String(i+1).padStart(2,'0')}</i>${d}</li>`).join('')}</ul></div></section>
-<section class="sec cl"><div class="wrap">${eb('Como funciona')}<h2 class="h2">Três fases, <span class="km">um só responsável</span></h2>${fasesTabs()}<div class="actions"><a href="#/lp-reducao-de-custo/form" class="btn btn-p">Quero meu diagnóstico gratuito ${I.seta}</a></div></div></section>
-<section class="sec cl2"><div class="wrap split"><div class="sticky">${eb('Dúvidas')}<h2 class="h2">Antes de começar</h2></div><div class="faq">${FAQ.slice(0,4).map(([q,a])=>`<details><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('')}</div></div></section>
+
+<section class="sec-t cl"><div class="wrap"><div class="nums">
+  <div class="num"><b><small>até</small>30%</b><span>de redução média no custo do produto</span></div>
+  <div class="num"><b>+50</b><span>parceiros e prestadores homologados</span></div>
+  <div class="num"><b>3 fases</b><span>do diagnóstico à sua porta, com o mesmo time</span></div>
+</div></div></section>
+
+<section class="sec graf"><div class="wrap split"><div class="sticky">${eb('O problema')}<h2 class="h2">Comprar no mercado interno é pagar a margem de <span class="k">todos os intermediários</span></h2><p class="lead" style="margin-top:20px">Importar direto resolve, mas o caminho tem riscos que ninguém quer correr sozinho.</p></div><div><ul class="dores">${DORES.map((d,i)=>`<li><i>${String(i+1).padStart(2,'0')}</i>${d}</li>`).join('')}</ul><p class="dores-fim">Você não precisa aprender tudo do zero. A Wayfinder entra no seu time.</p></div></div></section>
+
+${simBlock('#/lp-reducao-de-custo/form')}
+
+<section class="sec cl2"><div class="wrap">${eb('Como funciona')}<h2 class="h2">Três fases, <span class="km">um só responsável</span></h2>${fasesTabs()}</div></section>
+
+<section class="sec graf"><div class="wrap">${eb('Por que a Wayfinder')}<h2 class="h2">Sozinho ou com a Wayfinder: <span class="k">compare</span></h2>
+  <table class="cmp lp-cmp"><thead><tr><th scope="col">Critério</th><th scope="col">Sem a Wayfinder</th><th scope="col">Com a Wayfinder</th></tr></thead><tbody>${CMP.map(([a,b,c])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table>
+</div></section>
+
+<section class="sec cl"><div class="wrap split">
+  <div class="sticky">${eb('Para quem é')}<h2 class="h2">Faz sentido para a sua empresa se você marcar <span class="km">pelo menos dois</span></h2></div>
+  <ul class="fit">${['Indústria, distribuidor, revendedor ou e-commerce','Compra matéria-prima, insumos, peças ou máquinas no mercado interno','Nunca importou, ou já tentou e não deu certo','Faturamento a partir de R$ 3 milhões por ano'].map(t=>`<li><label><input type="checkbox" class="fit-c"><span>${t}</span></label></li>`).join('')}
+    <li class="fit-r" aria-live="polite"><span id="fit-msg">Marque o que se aplica à sua empresa</span><a href="#/lp-reducao-de-custo/form" class="btn btn-p" id="fit-cta" hidden>Fazer o diagnóstico gratuito ${I.seta}</a></li></ul>
+</div></section>
+
+<section class="sec dark"><div class="wrap fund"><div class="foto"><span>Foto do Guilherme, fundador [a receber]</span></div><div>${eb('Quem conduz a sua importação')}<blockquote>"Quando você contrata a Wayfinder, você contrata a minha rede, a minha experiência para a sua importação."</blockquote><cite>Guilherme, fundador. Anos como especialista de comércio exterior em grandes empresas, negociando direto com fornecedores internacionais.</cite></div></div></section>
+
+<section class="sec cl2"><div class="wrap split"><div class="sticky">${eb('Dúvidas')}<h2 class="h2">Antes de começar</h2></div><div class="faq">${FAQ.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('')}</div></div></section>
+
+<section class="sec dark cta-f"><div class="wrap"><div><h2 class="h2">Comece pelo <span class="k">diagnóstico gratuito</span></h2><p class="lead" style="margin-top:16px">Uma conversa para entender o produto, o volume e o investimento. Você sai sabendo se importar faz sentido para a sua empresa.</p></div><div><a href="#/lp-reducao-de-custo/form" class="btn btn-p">Quero meu diagnóstico gratuito ${I.seta}</a></div></div></section>
 <footer class="ftr" style="padding:32px 0"><div class="wrap ftr-b" style="margin:0;border:0;padding:0"><span>${CONFIG.razao}</span><a href="#/privacidade">Política de Privacidade</a></div></footer>`;
 P.obrigado = () => `<section class="ph dark" style="min-height:70vh;display:flex;align-items:center"><div class="wrap">${eb('Recebemos o seu contato')}<h1 class="h1" tabindex="-1" id="ok-h">Obrigado. A equipe da Wayfinder vai falar com você.</h1><p class="lead" style="margin-top:20px">O próximo passo é o diagnóstico gratuito: uma conversa para entender o produto, o volume e o investimento. Enquanto isso, veja como a operação funciona.</p><div class="actions"><a href="#/solucao" class="btn btn-p">Ver como funciona ${I.seta}</a><a href="#/conteudos" class="btn btn-g">Ler os conteúdos</a></div></div></section>`;
 P.privacidade = () => ph('Política de Privacidade','Privacidade','Política de Privacidade','Resumo de como a Wayfinder trata os dados enviados pelo site.')+`<section class="sec cl"><div class="wrap" style="max-width:760px"><p class="lead">Os dados do formulário (nome, empresa, e-mail, telefone, produto e faixa de faturamento) são usados só para retornar o contato e preparar o diagnóstico, conforme a LGPD. Você pode pedir acesso, correção ou exclusão pelo e-mail ${CONFIG.email}. [texto completo a ser fornecido pela Wayfinder]</p></div></section>`;
@@ -780,6 +831,8 @@ function bind(){
   const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:SC,threshold:.12});
   $$('.rv',SITE).forEach(el=>io.observe(el));
   if (document.documentElement.classList.contains('cap')) $$('.rv',SITE).forEach(el=>el.classList.add('in'));
+  /* LP: autoqualificação */
+  const fc=$$('.fit-c',SITE); if(fc.length){const up=()=>{const n=fc.filter(c=>c.checked).length;$('#fit-msg',SITE).textContent=n>=2?`${n} de 4: vale fazer o diagnóstico gratuito`:n===1?'1 de 4: marque mais um, se se aplicar':'Marque o que se aplica à sua empresa';$('#fit-cta',SITE).hidden=n<2};fc.forEach(c=>c.onchange=up)}
   /* simulador ilustrativo */
   const sr=$('#sim-r',SITE); if(sr){const fmt=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');const up=()=>{const v=+sr.value;$('#sim-v',SITE).textContent=fmt(v);$('#sim-e',SITE).textContent='até '+fmt(v*.3)+' por ano';sr.style.setProperty('--p',((v-sr.min)/(sr.max-sr.min)*100)+'%')};sr.oninput=up;up()}
   /* abas */
