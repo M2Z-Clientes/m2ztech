@@ -259,6 +259,34 @@ h1,h2,h3,h4{font-family:var(--f-tit);line-height:1.15;letter-spacing:-.01em}
 
 
 
+
+/* ===== v4: Banca 3 ===== */
+.prova{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:32px;border:1px dashed rgba(127,127,127,.4);border-radius:14px}
+.prova .eyebrow{margin:0}
+.prova p{color:inherit;opacity:.8}
+.lgpd + .err{display:none;color:#B3261E;font-size:13px}
+.num b{font-size:56px}
+.num b small{font-size:.42em;font-weight:600;margin-right:6px;vertical-align:.55em}
+.num:first-child b{color:#B85F10}
+.site.b .num:first-child b{color:var(--laranja)}
+.ent p{font-size:14.5px;color:rgba(255,255,255,.78)}
+.ent > div{padding:32px}
+.ent > div:first-child{background:#000}
+.tab span{font-size:12px;font-weight:600}
+.tab{color:var(--g-700)}
+.tab:hover{border-bottom-color:var(--g-300)}
+.manif{background:var(--preto);color:#fff;padding:120px 0;border-top:1px solid rgba(255,255,255,.08)}
+.manif p{font-family:var(--f-tit);font-weight:700;font-size:64px;line-height:1.08;letter-spacing:-.02em;max-width:18ch}
+.seq div{opacity:.35;transition:opacity .4s}
+.seq div:nth-child(1){animation:lit .4s 1.1s forwards}
+.seq div:nth-child(2){animation:lit .4s 1.6s forwards}
+.seq div:nth-child(3){animation:lit .4s 2.2s forwards}
+.seq div:nth-child(4){animation:lit .4s 2.7s forwards}
+.seq div:nth-child(5){animation:lit .4s 3.1s forwards}
+@keyframes lit{to{opacity:1}}
+@container (max-width:640px){.custo-h span{display:none}.num b{font-size:40px}.manif{padding:72px 0}.manif p{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.seq div{opacity:1}}
+
 /* ===== v3: banca UX, mobile e acessibilidade ===== */
 .skip{position:absolute;left:12px;top:-60px;background:#fff;color:#000;padding:10px 14px;border-radius:8px;z-index:50;font-size:14px;text-decoration:none}
 .skip:focus{top:12px}
@@ -414,7 +442,7 @@ const CONFIG = {
 };
 const PAGES = [
   ['home','Home','Página Inicial'],['solucao','A solução','Página Simples'],['segmentos','Segmentos','Página Simples'],
-  ['sobre','Quem somos','Página Simples'],['conteudos','Conteúdos','Página Simples · blog a confirmar'],['contato','Contato','Página Simples'],
+  ['sobre','Quem somos','Página Simples'],['conteudos','Conteúdos','Blog integrado · item opcional'],['contato','Contato','Página Simples'],
   ['lp-reducao-de-custo','LP Redução de custo de importação','Landing Page'],['obrigado','Obrigado','Sistema'],['privacidade','Política de Privacidade','Sistema']
 ];
 const NAV = [['solucao','A solução'],['segmentos','Segmentos'],['sobre','Quem somos'],['conteudos','Conteúdos'],['contato','Contato']];
@@ -439,7 +467,7 @@ const FASES = [
 const ENTREGAS = [
   ['BPO de importação','Um time de comércio exterior que trabalha para a sua empresa, sem contratação interna.'],
   ['Estratégia de importação','O melhor fornecedor e o melhor modo de importar para o seu produto e o seu volume.'],
-  ['Viabilidade com custo real em reais','Você enxerga o custo final antes de decidir, sem surpresa na chegada.'],
+  ['Viabilidade com custo real em reais','Você vê a projeção do custo final, em reais, antes de decidir.'],
   ['Desenvolvimento de fornecedores','Negociação, análise financeira e inspeção presencial no fornecedor.'],
   ['Gestão de embarque','Câmbio, frete internacional e acompanhamento da carga até o porto.'],
   ['Nacionalização e entrega','Despacho, classificação fiscal e transporte até a sua porta.'],
@@ -452,20 +480,20 @@ const CMP = [
   ['Equipe','Montar e treinar um time interno','Nenhuma contratação necessária'],
   ['Burocracia','Órgãos e prazos por sua conta','Toda a parte documental coordenada'],
   ['Custo do produto','Preço cheio, sem poder de negociação','Redução média de até 30%'],
-  ['Previsibilidade','Custo final é surpresa','Custo em reais antes de decidir']
+  ['Previsibilidade','Custo final só aparece na chegada','Projeção do custo em reais antes de decidir']
 ];
 const SEGS = [
   ['Indústrias','Matérias-primas, insumos, peças, componentes e máquinas direto do fabricante.',['Matérias-primas','Insumos','Peças e componentes','Máquinas']],
-  ['Distribuidores e revendedores','Linha própria importada com margem maior e fornecedor validado.',['Revenda','Marca própria']],
+  ['Distribuidores e revendedores','Linha própria importada, com fornecedor validado e custo em reais antes de decidir.',['Revenda','Marca própria']],
   ['E-commerce','Produtos importados com custo previsível para precificar com segurança.',['Catálogo importado','Reposição']]
 ];
 const FAQ = [
   ['Preciso ter experiência em comércio exterior?','Não. A Wayfinder conduz a operação desde o primeiro contato: fornecedor, câmbio, frete, documentação e entrega. Sua equipe acompanha e decide.'],
   ['A Wayfinder é um despachante aduaneiro?','Não. A Wayfinder coordena toda a operação de importação, do fornecedor no exterior até a sua porta, e trabalha com despachantes e prestadores homologados na nacionalização.'],
-  ['Vocês são uma trading?','[resposta a confirmar com a Wayfinder]'],
   ['Preciso ter um faturamento mínimo?','O perfil que mais aproveita a importação estruturada fatura a partir de R$ 3 milhões por ano. Se a sua empresa está perto disso, vale conversar no diagnóstico.'],
   ['Quanto tempo leva até o primeiro embarque?','Depende do produto, do fornecedor e do modo de transporte. O prazo estimado sai no projeto de importação, antes de você decidir. [prazo médio a confirmar]'],
-  ['O que acontece depois que a carga chega no Brasil?','A Wayfinder acompanha o despacho com o despachante parceiro e o transporte até a entrega final na sua empresa.']
+  ['O que acontece depois que a carga chega no Brasil?','A Wayfinder acompanha o despacho com o despachante parceiro e o transporte até a entrega final na sua empresa.'],
+  ['Vocês são uma trading?','[resposta a confirmar com a Wayfinder]']
 ];
 const POSTS = [
   ['Radar da Receita Federal: o que é e como habilitar a sua empresa','Guia','6 min'],
@@ -503,10 +531,10 @@ function rota(){
     <svg class="r" viewBox="0 0 580 190" role="img" aria-hidden="true">
       <path d="${d}" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none" class="path"/>
       <path d="${d}" stroke="#E67E22" stroke-width="2.5" fill="none" class="draw"/>
-      ${pts.map(([x,y,l],i)=>`<g class="wp" style="animation-delay:${.3+i*.55}s"><circle cx="${x}" cy="${y}" r="${i===4?8:5}" fill="${i===4?'#E67E22':'#fff'}"/>${i===4?`<circle cx="${x}" cy="${y}" r="14" fill="none" stroke="#E67E22" stroke-opacity=".5"/>`:''}<text x="${x}" y="${y+(y<100?-16:26)}" text-anchor="${i===0?'start':i===4?'end':'middle'}" class="lbl ${i===4?'on':''}">${l}</text></g>`).join('')}
+      ${pts.map(([x,y,l],i)=>`<g class="wp" style="animation-delay:${.3+i*.55}s"><circle cx="${x}" cy="${y}" r="${i===4?8:5}" fill="${i===4?'#E67E22':'#fff'}"/>${i===4?`<circle cx="${x}" cy="${y}" r="14" fill="none" stroke="#E67E22" stroke-opacity=".5"/>`:''}<text x="${x}" y="${i===4?y-24:y+(y<100?-16:26)}" text-anchor="${i===0?'start':i===4?'end':'middle'}" class="lbl ${i===4?'on':''}">${l}</text></g>`).join('')}
     </svg>
     <div class="custo"><div class="custo-h"><b>Projeção do custo, em reais</b><span>antes de decidir</span></div>
-      <dl><div><dt>Produto no fornecedor</dt><dd>R$ 184.300</dd></div><div><dt>Frete e seguro internacional</dt><dd>R$ 21.700</dd></div><div><dt>Tributos de importação</dt><dd>R$ 58.900</dd></div><div><dt>Despacho e entrega na porta</dt><dd>R$ 9.400</dd></div>
+      <dl class="seq"><div><dt>Produto no fornecedor</dt><dd>R$ 184.300</dd></div><div><dt>Frete e seguro internacional</dt><dd>R$ 21.700</dd></div><div><dt>Tributos de importação</dt><dd>R$ 58.900</dd></div><div><dt>Despacho e entrega na porta</dt><dd>R$ 9.400</dd></div>
       <div class="tot"><dt>Custo final estimado</dt><dd>R$ 274.300</dd></div></dl>
       <small>Simulação ilustrativa para o protótipo</small></div>
   </div>`;
@@ -515,13 +543,15 @@ function form(origem){
   return `<form class="form" id="f-diag" novalidate data-origem="${origem}">
     <h3 class="h3">Diagnóstico gratuito</h3><p class="sub">Conte o que você quer importar. A equipe retorna para marcar a conversa.</p>
     <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="pagina_origem" value="${origem}"><input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="gclid"><input type="hidden" name="fbclid">
     <div class="f2">
-      <div class="fg"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required aria-describedby="e-nome"><p class="err" id="e-nome">Informe seu nome.</p></div>
-      <div class="fg"><label for="f-emp">Empresa</label><input id="f-emp" name="empresa" autocomplete="organization" required aria-describedby="e-emp"><p class="err" id="e-emp">Informe a empresa.</p></div>
-      <div class="fg"><label for="f-mail">E-mail corporativo</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="e-mail"><p class="err" id="e-mail">Informe um e-mail válido.</p></div>
+      <div class="fg"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" placeholder="Seu nome" required aria-describedby="e-nome"><p class="err" id="e-nome">Informe seu nome.</p></div>
+      <div class="fg"><label for="f-emp">Empresa</label><input id="f-emp" name="empresa" autocomplete="organization" placeholder="Nome da empresa" required aria-describedby="e-emp"><p class="err" id="e-emp">Informe a empresa.</p></div>
+      <div class="fg"><label for="f-mail">E-mail corporativo</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@empresa.com.br" required aria-describedby="e-mail"><p class="err" id="e-mail">Informe um e-mail válido.</p></div>
       <div class="fg"><label for="f-tel">WhatsApp</label><input id="f-tel" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(51) 90000-0000" required aria-describedby="e-tel"><p class="err" id="e-tel">Informe um telefone com DDD.</p></div>
     </div>
     <div class="fg"><label for="f-prod">O que você quer importar?</label><input id="f-prod" name="produto" placeholder="Ex.: matéria-prima, peças, máquinas" required aria-describedby="e-prod"><p class="err" id="e-prod">Conte o produto.</p></div>
+    <div class="fg"><label for="f-hoje">Como você compra hoje?</label><select id="f-hoje" name="situacao_importacao" required aria-describedby="e-hoje"><option value="">Selecione</option><option>Compro no mercado interno</option><option>Importo via despachante ou trading</option><option>Já tentei importar e não deu certo</option><option>Já importo e quero reduzir custo</option></select><p class="err" id="e-hoje">Selecione uma opção.</p></div>
     <div class="fg"><label for="f-fat">Faturamento anual da empresa</label><select id="f-fat" name="faturamento" required aria-describedby="e-fat"><option value="">Selecione</option><option>Até R$ 3 milhões</option><option>De R$ 3 a 10 milhões</option><option>De R$ 10 a 50 milhões</option><option>Acima de R$ 50 milhões</option></select><p class="err" id="e-fat">Selecione a faixa.</p></div>
     <label class="lgpd"><input type="checkbox" name="consentimento" required aria-describedby="e-cons"> <span>Autorizo o contato da Wayfinder conforme a <a href="#/privacidade">Política de Privacidade</a>.</span></label><p class="err" id="e-cons" style="margin:-12px 0 16px">Autorize o contato para continuar.</p>
     <p class="f-sum" role="alert" aria-live="assertive"></p>
@@ -533,20 +563,20 @@ function form(origem){
 const P = {};
 P.home = () => `
 <section class="hero dark"><div class="wrap hero-in">
-  <div class="rv">${eb('BPO de importação')}
-    <h1 class="h1">Importe direto do fornecedor e reduza <em class="k">até 30%</em> do custo do produto</h1>
+  <div class="rv">${eb('BPO de importação · solução global')}
+    <h1 class="h1">Importe direto do fornecedor, com redução média de <em class="k">até 30%</em> no custo do produto</h1>
     <p class="lead" style="margin-top:24px">A Wayfinder conduz toda a importação da sua empresa, do fornecedor no exterior até a entrega na sua porta. Sem equipe interna, sem burocracia na sua mesa e com o custo em reais antes de decidir.</p>
     <div class="actions"><a href="#/contato" class="btn btn-p">Quero meu diagnóstico gratuito ${I.seta}</a><a href="#/solucao" class="btn btn-g">Ver como funciona</a></div>
-    <ul class="hero-checks"><li>${I.ok}Sem montar equipe interna</li><li>${I.ok}Fornecedores homologados</li><li>${I.ok}Custo previsível</li></ul>
+    <ul class="hero-checks"><li>${I.ok}Sem montar equipe interna</li><li>${I.ok}Fornecedores homologados</li><li>${I.ok}Custo projetado em reais</li></ul>
   </div>
   <div class="rv">${rota()}</div>
 </div></section>
 
 <section class="sec-t cl"><div class="wrap"><div class="nums rv">
-  <div class="num"><b>até 30%</b><span>de redução média no custo do produto</span></div>
+  <div class="num"><b><small>até</small>30%</b><span>de redução média no custo do produto</span></div>
   <div class="num"><b>+50</b><span>parceiros e prestadores homologados</span></div>
-  <div class="num"><b>7</b><span>frentes de entrega numa só operação</span></div>
-  <div class="num"><b>1</b><span>responsável, do diagnóstico à sua porta</span></div>
+  <div class="num"><b>3 fases</b><span>do diagnóstico à sua porta, com o mesmo time</span></div>
+  <div class="num"><b>[X]</b><span>empresas atendidas <i class="tbc">dado a confirmar</i></span></div>
 </div></div></section>
 
 <section class="sec graf"><div class="wrap split">
@@ -554,6 +584,8 @@ P.home = () => `
   <div class="rv"><ul class="dores">${DORES.map((d,i)=>`<li><i>${String(i+1).padStart(2,'0')}</i>${d}</li>`).join('')}</ul>
   <p class="dores-fim">Você não precisa aprender tudo do zero. A Wayfinder entra no seu time.</p></div>
 </div></section>
+
+<section class="manif"><div class="wrap"><p class="rv">Você decide com o <span class="k">custo em reais</span> na mão. A Wayfinder cuida do resto.</p></div></section>
 
 <section class="sec cl" id="como"><div class="wrap">
   <div class="rv">${eb('Como funciona')}<h2 class="h2">Do diagnóstico à sua porta, <span class="km">em três fases</span></h2><p class="lead" style="margin-top:16px">Cada fase termina com um resultado concreto para a sua operação.</p></div>
@@ -579,9 +611,11 @@ P.home = () => `
 
 <section class="sec dark"><div class="wrap fund">
   <div class="foto rv"><span>Foto do Guilherme, fundador [a receber]</span></div>
-  <div class="rv">${eb('Quem está por trás')}<blockquote>"Quando você contrata a Wayfinder, você contrata a minha rede e a minha experiência para a sua importação."</blockquote><cite>Guilherme, fundador. Anos como especialista de comércio exterior em grandes empresas, negociando direto com fornecedores internacionais.</cite>
+  <div class="rv">${eb('Quem está por trás')}<blockquote>"Quando você contrata a Wayfinder, você contrata a minha rede, a minha experiência para a sua importação."</blockquote><cite>Guilherme, fundador. Anos como especialista de comércio exterior em grandes empresas, negociando direto com fornecedores internacionais.</cite>
   <div class="actions"><a href="#/sobre" class="btn btn-g">Conheça a Wayfinder ${I.seta}</a></div></div>
 </div></section>
+
+<section class="sec-t cl2"><div class="wrap"><div class="prova rv">${eb('Quem já importa com a Wayfinder')}<p>Cases, depoimentos e logos de clientes entram aqui <span class="ex">conteúdo a receber da Wayfinder</span></p></div></div></section>
 
 <section class="sec cl"><div class="wrap split">
   <div class="sticky rv">${eb('Dúvidas frequentes')}<h2 class="h2">O que as empresas perguntam antes de começar</h2><div class="actions"><a href="#/contato" class="btn btn-p">Falar com a equipe ${I.seta}</a></div></div>
@@ -618,14 +652,14 @@ P.segmentos = () => ph('Segmentos','Para quem é','Mercados que <span class="k">
 <div class="perfil"><span><b>Nunca importou</b> ou já tentou e não deu certo</span><span><b>Faturamento</b> a partir de R$ 3 milhões por ano</span></div>
 <p class="lead" style="margin-top:40px">Se a sua empresa se encaixa em pelo menos dois desses pontos, vale conversar.</p></div></section>${ctaDark()}`;
 P.sobre = () => ph('Quem somos','Quem somos','Anos negociando para grandes empresas. <span class="k">Agora para a sua.</span>','A Wayfinder nasceu quando o fundador percebeu que empresas menores tinham os mesmos problemas de importação das grandes, mas não tinham acesso à mesma estrutura.')+`
-<section class="sec dark"><div class="wrap fund"><div class="foto"><span>Foto do Guilherme, fundador [a receber]</span></div><div><blockquote>"Passei anos como especialista de comércio exterior dentro de grandes empresas, negociando direto com fornecedores internacionais. Hoje resolvo os mesmos problemas para os nossos clientes."</blockquote><cite>Guilherme, fundador</cite></div></div></section>
+<section class="sec dark"><div class="wrap fund"><div class="foto"><span>Foto do Guilherme, fundador [a receber]</span></div><div><blockquote>"Passei anos como especialista de comércio exterior dentro de grandes empresas, negociando direto com fornecedores internacionais e resolvendo os mesmos problemas que hoje resolvo para os nossos clientes."</blockquote><cite>Guilherme, fundador</cite></div></div></section>
 <section class="sec cl"><div class="wrap"><div class="nums">
-  <div class="num"><b>+50</b><span>parceiros e prestadores homologados</span></div><div class="num"><b>até 30%</b><span>de redução média no custo do produto</span></div>
-  <div class="num"><b>[X] anos</b><span>de experiência <i class="tbc">dado a confirmar</i></span></div><div class="num"><b>[X] h</b><span>de tempo máximo de resposta <i class="tbc">dado a confirmar</i></span></div></div>
+  <div class="num"><b>+50</b><span>parceiros e prestadores homologados</span></div><div class="num"><b><small>até</small>30%</b><span>de redução média no custo do produto</span></div>
+  <div class="num"><b>[X] anos</b><span>de experiência <i class="tbc">dado a confirmar</i></span></div><div class="num"><b>3 fases</b><span>do diagnóstico à sua porta</span></div></div>
   <div class="split" style="margin-top:80px"><div>${eb('Parcerias')}<h2 class="h2">Uma rede que trabalha pela sua importação</h2></div><p class="lead">Agentes de carga, despachantes, transportadoras, inspeção e crédito: a Wayfinder coordena prestadores homologados em cada etapa, para você falar com um só responsável. [logos dos parceiros a receber]</p></div>
 </div></section>${ctaDark()}`;
 P.conteudos = () => ph('Conteúdos','Conteúdos','Importação <span class="k">sem mistério</span>','Guias práticos para quem quer comprar direto do exterior com segurança.')+`
-<section class="sec cl"><div class="wrap"><p><span class="ex">Pautas de exemplo. A área de conteúdos (blog) é gerenciada pelo CMS M2Z: escopo a confirmar na proposta.</span></p>${posts()}${posts().replace('posts','posts" style="margin-top:24px')}</div></section>${ctaDark()}`;
+<section class="sec cl"><div class="wrap"><p><span class="ex">Pautas de exemplo</span></p>${posts()}${posts().replace('posts','posts" style="margin-top:24px')}</div></section>${ctaDark()}`;
 P.contato = () => ph('Contato','Contato','Comece pelo <span class="k">diagnóstico gratuito</span>','Conte o que você quer importar. A equipe da Wayfinder retorna para marcar a conversa.')+`
 <section class="sec cl" id="form"><div class="wrap split"><div class="sticky"><h2 class="h2" style="font-size:32px">Como começar</h2>
   <ul class="steps" style="margin-top:20px">${['Diagnóstico gratuito','Reunião estratégica com o Guilherme','Proposta personalizada','Início do projeto'].map((x,i)=>`<li><b style="font-family:var(--f-tit);min-width:28px">${i+1}</b><span>${x}</span></li>`).join('')}</ul>
@@ -633,9 +667,9 @@ P.contato = () => ph('Contato','Contato','Comece pelo <span class="k">diagnósti
   ${form('/contato')}</div></section>`;
 P['lp-reducao-de-custo'] = () => `
 <section class="hero dark"><div class="wrap hero-in">
-  <div>${eb('Importação estruturada')}<h1 class="h1">Sua empresa pode reduzir <em class="k">até 30%</em> do custo do produto importando direto</h1>
+  <div>${eb('Importação estruturada')}<h1 class="h1">Importando direto, empresas reduzem em média <em class="k">até 30%</em> do custo do produto</h1>
   <p class="lead" style="margin-top:24px">Sem saber nada de importação. A Wayfinder negocia com o fornecedor, calcula o custo em reais e conduz a operação até a sua porta.</p>
-  <ul class="hero-checks"><li>${I.ok}Sem equipe interna</li><li>${I.ok}+50 parceiros homologados</li><li>${I.ok}Custo previsível</li></ul></div>
+  <ul class="hero-checks"><li>${I.ok}Sem equipe interna</li><li>${I.ok}+50 parceiros homologados</li><li>${I.ok}Custo projetado em reais</li></ul></div>
   <div id="form">${form('/lp-reducao-de-custo')}</div>
 </div></section>
 <section class="sec graf"><div class="wrap split"><div class="sticky">${eb('O problema')}<h2 class="h2">Comprar no mercado interno é pagar a margem de <span class="k">todos os intermediários</span></h2></div><ul class="dores">${DORES.slice(0,4).map((d,i)=>`<li><i>${String(i+1).padStart(2,'0')}</i>${d}</li>`).join('')}</ul></div></section>
@@ -656,7 +690,7 @@ function render(){
   if (!P[r]) r = '404';
   const lp = r.startsWith('lp-');
   SITE.innerHTML = header(r, lp) + `<main id="main">${P[r]()}</main>` + (lp||r==='obrigado'?'':footer()) +
-    (lp?'':`<a class="wa" href="${CONFIG.wa}" aria-label="Falar com a equipe (WhatsApp oficial a definir)">${I.wa}</a>`) +
+    /* botão de WhatsApp entra quando a Wayfinder passar o número oficial */ +
     `<div class="mcta" id="mcta"><a href="${lp?'#/lp-reducao-de-custo/form':'#/contato'}" class="btn">Quero meu diagnóstico gratuito</a></div>`;
   document.title = 'Wayfinder Comex · ' + (PAGES.find(p=>p[0]===r)||[,'Página'])[1];
   bind();
@@ -694,7 +728,7 @@ function bind(){
       const nb=$$('.fg.bad',f).length+(c.checked?0:1); $('.f-sum',f).textContent=nb?`Corrija ${nb} ${nb>1?'campos':'campo'} para enviar.`:'';
       if(first){first.focus();return}
       const b=$('button[type=submit]',f);b.disabled=true;b.textContent='Enviando...';
-      /* no site final: envia ao CRM e dispara UMA conversão (GTM) só aqui, no envio com sucesso */
+      /* site final: após sucesso no CRM, um único dataLayer.push({event:'generate_lead', form_origem, event_id}); GA4, Google Ads e Meta disparam desse evento, nunca da visita à página Obrigado */
       setTimeout(()=>location.hash='#/obrigado',700)}}
 }
 let ly=0;
