@@ -131,7 +131,7 @@ h1,h2,h3,h4{font-family:var(--f-tit);line-height:1.15;letter-spacing:-.01em}
 .custo small{display:block;margin-top:6px;font-size:11.5px;color:var(--g-500)}
 
 /* números */
-.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
 .num{padding:32px 24px 8px 0}
 .num + .num{padding-left:24px;border-left:1px solid var(--line)}
 .num b{display:block;font-family:var(--f-tit);font-weight:700;font-size:48px;line-height:1;letter-spacing:-.02em}
@@ -259,6 +259,39 @@ h1,h2,h3,h4{font-family:var(--f-tit);line-height:1.15;letter-spacing:-.01em}
 
 
 
+
+
+/* ===== v5: passada unslop completa (direção: exata, sóbria, segura; mundo: porto, contêiner, rota; assinatura: a rota laranja) ===== */
+/* Tipo: pesos 500 a 600, sem 700 nos títulos; hierarquia por tamanho */
+.h1{font-weight:600;letter-spacing:-.02em}
+.h2{font-weight:600;letter-spacing:-.015em}
+.num b,.manif p,.fund blockquote{font-weight:600}
+.logo{font-weight:600}
+.logo span{letter-spacing:.04em}
+/* Cor: laranja só em palavra-chave e na rota (assinatura); o resto do chrome neutro */
+.eyebrow::before{background:currentColor;opacity:.45}
+.hero-checks svg{color:rgba(255,255,255,.6)}
+.site .dores i,.site .graf .dores i,.site .ent .n,.site .graf .n{color:rgba(255,255,255,.62)}
+.nav a[aria-current=page]::after{background:#fff}
+.tab[aria-selected=true]{border-color:#000}
+.site.b .tab[aria-selected=true]{border-color:#fff}
+.site .cmp td:last-child{box-shadow:inset 3px 0 0 #000}
+.site.b .cmp td:last-child{box-shadow:inset 3px 0 0 #fff}
+.tpanel .res{border-left-color:#000}
+.site.b .tpanel .res{border-left-color:#fff}
+.post .th path{stroke:rgba(255,255,255,.55)}
+.post:nth-child(3) .th path{stroke:rgba(0,0,0,.45)}
+/* Espaçamento: grade de 4px */
+.dores li{padding:24px 0}
+.custo dl div{padding:8px 0}
+.tpanel .res{padding:16px 20px}
+.faq summary{padding:24px 0}
+.custo{padding:20px}
+/* Movimento: nada se desloca no hover; entrada curta */
+.seg:hover{transform:none}
+.rv{transform:translateY(8px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.btn{transition:background-color .2s,color .2s}
+@container (max-width:640px){.site .nums{grid-template-columns:1fr}.num,.num:nth-child(even){padding:20px 0!important;border-left:0!important;border-top:1px solid var(--line)}.num:first-child{border-top:0}.site.b .num{border-color:rgba(255,255,255,.14)}}
 
 /* ===== v4: Banca 3 ===== */
 .prova{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:32px;border:1px dashed rgba(127,127,127,.4);border-radius:14px}
@@ -485,15 +518,14 @@ const CMP = [
 const SEGS = [
   ['Indústrias','Matérias-primas, insumos, peças, componentes e máquinas direto do fabricante.',['Matérias-primas','Insumos','Peças e componentes','Máquinas']],
   ['Distribuidores e revendedores','Linha própria importada, com fornecedor validado e custo em reais antes de decidir.',['Revenda','Marca própria']],
-  ['E-commerce','Produtos importados com custo previsível para precificar com segurança.',['Catálogo importado','Reposição']]
+  ['E-commerce','Produtos importados com o custo projetado em reais antes de fechar o pedido.',['Catálogo importado','Reposição']]
 ];
 const FAQ = [
   ['Preciso ter experiência em comércio exterior?','Não. A Wayfinder conduz a operação desde o primeiro contato: fornecedor, câmbio, frete, documentação e entrega. Sua equipe acompanha e decide.'],
   ['A Wayfinder é um despachante aduaneiro?','Não. A Wayfinder coordena toda a operação de importação, do fornecedor no exterior até a sua porta, e trabalha com despachantes e prestadores homologados na nacionalização.'],
   ['Preciso ter um faturamento mínimo?','O perfil que mais aproveita a importação estruturada fatura a partir de R$ 3 milhões por ano. Se a sua empresa está perto disso, vale conversar no diagnóstico.'],
-  ['Quanto tempo leva até o primeiro embarque?','Depende do produto, do fornecedor e do modo de transporte. O prazo estimado sai no projeto de importação, antes de você decidir. [prazo médio a confirmar]'],
-  ['O que acontece depois que a carga chega no Brasil?','A Wayfinder acompanha o despacho com o despachante parceiro e o transporte até a entrega final na sua empresa.'],
-  ['Vocês são uma trading?','[resposta a confirmar com a Wayfinder]']
+  ['Quanto tempo leva até o primeiro embarque?','Depende do produto, do fornecedor e do modo de transporte. O prazo estimado sai no projeto de importação, antes de você decidir.'],
+  ['O que acontece depois que a carga chega no Brasil?','A Wayfinder acompanha o despacho com o despachante parceiro e o transporte até a entrega final na sua empresa.']
 ];
 const POSTS = [
   ['Radar da Receita Federal: o que é e como habilitar a sua empresa','Guia','6 min'],
@@ -567,7 +599,6 @@ P.home = () => `
     <h1 class="h1">Importe direto do fornecedor, com redução média de <em class="k">até 30%</em> no custo do produto</h1>
     <p class="lead" style="margin-top:24px">A Wayfinder conduz toda a importação da sua empresa, do fornecedor no exterior até a entrega na sua porta. Sem equipe interna, sem burocracia na sua mesa e com o custo em reais antes de decidir.</p>
     <div class="actions"><a href="#/contato" class="btn btn-p">Quero meu diagnóstico gratuito ${I.seta}</a><a href="#/solucao" class="btn btn-g">Ver como funciona</a></div>
-    <ul class="hero-checks"><li>${I.ok}Sem montar equipe interna</li><li>${I.ok}Fornecedores homologados</li><li>${I.ok}Custo projetado em reais</li></ul>
   </div>
   <div class="rv">${rota()}</div>
 </div></section>
@@ -576,7 +607,6 @@ P.home = () => `
   <div class="num"><b><small>até</small>30%</b><span>de redução média no custo do produto</span></div>
   <div class="num"><b>+50</b><span>parceiros e prestadores homologados</span></div>
   <div class="num"><b>3 fases</b><span>do diagnóstico à sua porta, com o mesmo time</span></div>
-  <div class="num"><b>[X]</b><span>empresas atendidas <i class="tbc">dado a confirmar</i></span></div>
 </div></div></section>
 
 <section class="sec graf"><div class="wrap split">
@@ -655,7 +685,7 @@ P.sobre = () => ph('Quem somos','Quem somos','Anos negociando para grandes empre
 <section class="sec dark"><div class="wrap fund"><div class="foto"><span>Foto do Guilherme, fundador [a receber]</span></div><div><blockquote>"Passei anos como especialista de comércio exterior dentro de grandes empresas, negociando direto com fornecedores internacionais e resolvendo os mesmos problemas que hoje resolvo para os nossos clientes."</blockquote><cite>Guilherme, fundador</cite></div></div></section>
 <section class="sec cl"><div class="wrap"><div class="nums">
   <div class="num"><b>+50</b><span>parceiros e prestadores homologados</span></div><div class="num"><b><small>até</small>30%</b><span>de redução média no custo do produto</span></div>
-  <div class="num"><b>[X] anos</b><span>de experiência <i class="tbc">dado a confirmar</i></span></div><div class="num"><b>3 fases</b><span>do diagnóstico à sua porta</span></div></div>
+  <div class="num"><b>3 fases</b><span>do diagnóstico à sua porta</span></div></div>
   <div class="split" style="margin-top:80px"><div>${eb('Parcerias')}<h2 class="h2">Uma rede que trabalha pela sua importação</h2></div><p class="lead">Agentes de carga, despachantes, transportadoras, inspeção e crédito: a Wayfinder coordena prestadores homologados em cada etapa, para você falar com um só responsável. [logos dos parceiros a receber]</p></div>
 </div></section>${ctaDark()}`;
 P.conteudos = () => ph('Conteúdos','Conteúdos','Importação <span class="k">sem mistério</span>','Guias práticos para quem quer comprar direto do exterior com segurança.')+`
