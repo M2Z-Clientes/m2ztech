@@ -50,7 +50,7 @@ img,svg{display:block}
 .intro{position:fixed;inset:0;z-index:300;background:#0D1B2A;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;text-align:center;padding:24px}
 .intro.off{display:none}
 .intro small{color:#C5A572;font-size:14px;letter-spacing:.04em}
-.intro h1{font-weight:500;font-size:40px;margin:12px 0 16px}
+.intro .ih{font-weight:500;font-size:40px;margin:12px 0 16px}
 .intro blockquote{max-width:620px;margin:0 auto 28px;color:rgba(255,255,255,.75);font-size:17px;line-height:1.6}
 .intro button{padding:14px 24px;border-radius:10px;background:#C5A572;color:#0D1B2A;font-weight:500;font-size:16px}
 
@@ -258,6 +258,17 @@ h1,h2,h3,h4{font-family:var(--f-tit);line-height:1.15;letter-spacing:-.01em}
 .mcta{display:none}
 
 
+
+/* ===== v3: banca UX, mobile e acessibilidade ===== */
+.skip{position:absolute;left:12px;top:-60px;background:#fff;color:#000;padding:10px 14px;border-radius:8px;z-index:50;font-size:14px;text-decoration:none}
+.skip:focus{top:12px}
+main h1:focus{outline:none}
+.graf .n,.graf .dores i{color:#F0913F}
+.f-sum{color:#B3261E;font-size:14px;font-weight:500;margin-bottom:12px}
+.f-sum:empty{display:none}
+.lgpd input[aria-invalid=true]{outline:2px solid #B3261E}
+@container (max-width:640px){.ftr a{padding:10px 0;min-height:44px}.logo{min-height:44px}.ftr-b a{display:inline-block;padding:10px 0}.tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+
 /* ===== v2: banca de direção de arte ===== */
 .form .btn-p,.dark .form .btn-p{background:#000;color:#fff}
 .form .btn-p:hover,.dark .form .btn-p:hover{background:var(--grafite)}
@@ -363,7 +374,7 @@ h1,h2,h3,h4{font-family:var(--f-tit);line-height:1.15;letter-spacing:-.01em}
 <div class="intro" id="intro">
   <div>
     <small>M2Z CREATIVE TECH · PROTÓTIPO DO NOVO SITE</small>
-    <h1>Wayfinder Comex</h1>
+    <p class="ih">Wayfinder Comex</p>
     <blockquote>"Queremos que o empresário, ao acessar o nosso site, consiga compreender quem somos, o que fazemos, quais mercados atendemos e como podemos contribuir para o negócio dele."<br><span style="font-size:14px;color:#C5A572">Ricardo, Wayfinder Comex, na reunião de diagnóstico</span></blockquote>
     <button id="entrar">Navegar no novo site</button>
     <p style="margin-top:18px;font-size:13px;color:rgba(255,255,255,.5)">Uma proposta de como pode ser o novo site. Textos e imagens são de exemplo e serão definidos no projeto.</p>
@@ -467,8 +478,9 @@ const $ = (s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySele
 const eb = t => `<p class="eyebrow">${t}</p>`;
 function header(atual, lp){
   return `<header class="hdr ${lp?'lp-hdr':''}" id="hdr"><div class="wrap hdr-in">
-    <a href="#/home" class="logo" aria-label="Wayfinder Comex, página inicial">${MARCA}Wayfinder<span>COMEX</span></a>
-    <nav class="nav" aria-label="Principal">${NAV.map(([r,t])=>`<a href="#/${r}" ${atual===r?'aria-current="page"':''}>${t}</a>`).join('')}</nav>
+    <a class="skip" href="#/${atual}--main">Pular para o conteúdo</a>
+    ${lp?`<span class="logo">${MARCA}Wayfinder<span>COMEX</span></span>`:`<a href="#/home" class="logo" aria-label="Wayfinder Comex, página inicial">${MARCA}Wayfinder<span>COMEX</span></a>`}
+    ${lp?'':`<nav class="nav" aria-label="Principal">${NAV.map(([r,t])=>`<a href="#/${r}" ${atual===r?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`}
     <a href="${lp?'#/lp-reducao-de-custo/form':'#/contato'}" class="btn">Diagnóstico gratuito</a>
     ${lp?'':`<button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav">${I.menu}</button>`}
   </div></header>
@@ -481,7 +493,7 @@ function footer(){
     <div><h4>Navegue</h4>${NAV.map(([r,t])=>`<a href="#/${r}">${t}</a>`).join('')}</div>
     <div><h4>Solução</h4><a href="#/solucao">Como funciona</a><a href="#/solucao--entregas">O que entregamos</a><a href="#/segmentos">Para quem é</a><a href="#/lp-reducao-de-custo">Redução de custo</a></div>
     <div><h4>Contato</h4><a href="mailto:${CONFIG.email}">${CONFIG.email}</a><p style="padding-top:8px">${CONFIG.endereco}</p></div>
-  </div><div class="ftr-b"><span>${CONFIG.razao}</span><span><a href="#/privacidade" style="display:inline">Política de Privacidade</a> · Wayfinder Comex</span></div></div></footer>`;
+  </div><div class="ftr-b"><span>${CONFIG.razao}</span><span><a href="#/privacidade" style="display:inline-block">Política de Privacidade</a> · Wayfinder Comex</span></div></div></footer>`;
 }
 function rota(){
   const pts=[[30,150,'Fornecedor no exterior'],[150,70,'Negociação'],[290,120,'Embarque'],[420,60,'Nacionalização'],[540,110,'Sua porta']];
@@ -511,7 +523,8 @@ function form(origem){
     </div>
     <div class="fg"><label for="f-prod">O que você quer importar?</label><input id="f-prod" name="produto" placeholder="Ex.: matéria-prima, peças, máquinas" required aria-describedby="e-prod"><p class="err" id="e-prod">Conte o produto.</p></div>
     <div class="fg"><label for="f-fat">Faturamento anual da empresa</label><select id="f-fat" name="faturamento" required aria-describedby="e-fat"><option value="">Selecione</option><option>Até R$ 3 milhões</option><option>De R$ 3 a 10 milhões</option><option>De R$ 10 a 50 milhões</option><option>Acima de R$ 50 milhões</option></select><p class="err" id="e-fat">Selecione a faixa.</p></div>
-    <label class="lgpd"><input type="checkbox" name="consentimento" required> <span>Autorizo o contato da Wayfinder conforme a <a href="#/privacidade">Política de Privacidade</a>.</span></label>
+    <label class="lgpd"><input type="checkbox" name="consentimento" required aria-describedby="e-cons"> <span>Autorizo o contato da Wayfinder conforme a <a href="#/privacidade">Política de Privacidade</a>.</span></label><p class="err" id="e-cons" style="margin:-12px 0 16px">Autorize o contato para continuar.</p>
+    <p class="f-sum" role="alert" aria-live="assertive"></p>
     <button class="btn btn-p" type="submit">Quero meu diagnóstico gratuito ${I.seta}</button>
   </form>`;
 }
@@ -643,14 +656,15 @@ function render(){
   if (!P[r]) r = '404';
   const lp = r.startsWith('lp-');
   SITE.innerHTML = header(r, lp) + `<main id="main">${P[r]()}</main>` + (lp||r==='obrigado'?'':footer()) +
-    (lp?'':`<a class="wa" href="${CONFIG.wa}" aria-label="Falar no WhatsApp">${I.wa}</a>`) +
+    (lp?'':`<a class="wa" href="${CONFIG.wa}" aria-label="Falar com a equipe (WhatsApp oficial a definir)">${I.wa}</a>`) +
     `<div class="mcta" id="mcta"><a href="${lp?'#/lp-reducao-de-custo/form':'#/contato'}" class="btn">Quero meu diagnóstico gratuito</a></div>`;
   document.title = 'Wayfinder Comex · ' + (PAGES.find(p=>p[0]===r)||[,'Página'])[1];
   bind();
   const alvo = anc && document.getElementById(anc);
-  SC.scrollTo({top: alvo ? alvo.offsetTop - 70 : 0, behavior:'auto'});
+  if (alvo) rolar(alvo,'auto'); else { SC.scrollTo({top:0,behavior:'auto'}); const h1=$('main h1',SITE); if(h1&&r!=='obrigado'){h1.tabIndex=-1;h1.focus({preventScroll:true})} }
   if (r==='obrigado') setTimeout(()=>$('#ok-h')&&$('#ok-h').focus(),50);
 }
+function rolar(el,b='smooth'){const h=$('#hdr',SITE);SC.scrollTo({top:el.getBoundingClientRect().top-SC.getBoundingClientRect().top+SC.scrollTop-(h?h.offsetHeight:0)-8,behavior:b})}
 function bind(){
   
 /* reveal */
@@ -660,19 +674,24 @@ function bind(){
   /* abas */
   $$('[role=tablist]',SITE).forEach(tl=>{const tabs=$$('[role=tab]',tl), wrap=tl.parentElement;
     const sel=i=>{tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});$$('[role=tabpanel]',wrap).forEach((p,k)=>p.hidden=k!==i)};
-    tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(i+d+tabs.length)%tabs.length;sel(n);tabs[n].focus()}}})});
+    tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;let n=d?(i+d+tabs.length)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(n>=0){e.preventDefault();sel(n);tabs[n].focus()}}})});
   /* menu mobile */
   const bu=$('#burger',SITE), mn=$('#mnav',SITE);
-  if(bu){bu.onclick=()=>{mn.classList.add('on');bu.setAttribute('aria-expanded','true');$('#mclose',SITE).focus()};
-    $('#mclose',SITE).onclick=()=>{mn.classList.remove('on');bu.setAttribute('aria-expanded','false');bu.focus()};
-    mn.onkeydown=e=>{if(e.key==='Escape')$('#mclose',SITE).click()};
-    $$('a',mn).forEach(a=>a.addEventListener('click',()=>mn.classList.remove('on')))}
+  if(bu){bu.onclick=()=>{mn.classList.add('on');bu.setAttribute('aria-expanded','true');SC.style.overflow='hidden';$('#mclose',SITE).focus()};
+    $('#mclose',SITE).onclick=()=>{mn.classList.remove('on');bu.setAttribute('aria-expanded','false');SC.style.overflow='';bu.focus()};
+    mn.onkeydown=e=>{if(e.key==='Escape')$('#mclose',SITE).click();if(e.key==='Tab'){const fo=$$('a,button',mn),a=fo[0],z=fo[fo.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}};
+    $$('a',mn).forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('on');SC.style.overflow=''}))}
+  /* A2: CTA para o formulário da própria página rola até ele, sem recarregar */
+  $$('a[href$="/form"],a[href="#/contato"]',SITE).forEach(a=>a.addEventListener('click',e=>{const fm=$('#form',SITE);if(!fm)return;const alvo=a.getAttribute('href');const atual=location.hash.split('/')[1];if(alvo.includes(atual)||alvo==='#/contato'&&atual==='contato'){e.preventDefault();rolar(fm);setTimeout(()=>{const n=$('#f-nome',SITE);n&&n.focus({preventScroll:true})},400)}}));
   /* formulário */
   const f=$('#f-diag',SITE); if(f){
+    $$('input,select',f).forEach(i=>i.addEventListener('input',()=>{const g=i.closest('.fg');g&&g.classList.remove('bad')}));
+    $('[name=consentimento]',f).onchange=e=>{if(e.target.checked)$('#e-cons',f).style.display='none'};
     const tel=$('#f-tel',f); tel.oninput=()=>{let v=tel.value.replace(/\D/g,'').slice(0,11);tel.value=v.length>6?`(${v.slice(0,2)}) ${v.slice(2,v.length-4)}-${v.slice(-4)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v};
     f.onsubmit=e=>{e.preventDefault();let first=null;
       $$('.fg',f).forEach(g=>{const i=$('input,select',g);let ok=i.value.trim()!=='';if(i.type==='email')ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value);if(i.id==='f-tel')ok=i.value.replace(/\D/g,'').length>=10;g.classList.toggle('bad',!ok);i.setAttribute('aria-invalid',!ok);if(!ok&&!first)first=i});
-      const c=$('[name=consentimento]',f); if(!c.checked&&!first){first=c;c.closest('label').style.color='#B3261E'}
+      const c=$('[name=consentimento]',f), ec=$('#e-cons',f); c.setAttribute('aria-invalid',!c.checked); ec.style.display=c.checked?'none':'block'; if(!c.checked&&!first)first=c;
+      const nb=$$('.fg.bad',f).length+(c.checked?0:1); $('.f-sum',f).textContent=nb?`Corrija ${nb} ${nb>1?'campos':'campo'} para enviar.`:'';
       if(first){first.focus();return}
       const b=$('button[type=submit]',f);b.disabled=true;b.textContent='Enviando...';
       /* no site final: envia ao CRM e dispara UMA conversão (GTM) só aqui, no envio com sucesso */
@@ -696,7 +715,7 @@ $('#bhide').onclick=()=>$('#pbar').classList.add('off');
 $('#entrar').onclick=()=>{$('#intro').classList.add('off');SC.focus&&SC.focus()};
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();
   if(k==='h')$('#pbar').classList.toggle('off');if(k==='m')$('#mapa').classList.toggle('on');
-  if(k==='1')$('[data-dev=d]').click();if(k==='2')$('[data-dev=m]').click();if(k==='escape')$('#mapa').classList.remove('on')});
+  if(k==='1')$('[data-dev=d]').click();if(k==='2')$('[data-dev=m]').click();if(k==='escape'){$('#mapa').classList.remove('on');const mn=$('#mnav.on');if(mn)$('#mclose').click()}});
 if(location.hash) $('#intro').classList.add('off');
 render();
 </script>
