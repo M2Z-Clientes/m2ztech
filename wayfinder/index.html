@@ -89,7 +89,7 @@ h1,h2,h3,h4{font-family:var(--f-tit);line-height:1.15;letter-spacing:-.01em}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;height:76px;transition:height .2s}
 .hdr.mini .hdr-in{height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-tit);font-weight:700;font-size:19px;letter-spacing:-.01em}
-.logo svg{width:28px;height:28px}
+.logo svg{width:36px;height:29px}
 .logo span{font-weight:500;color:rgba(255,255,255,.6);font-size:13px;letter-spacing:.1em;margin-left:2px}
 .nav{display:flex;gap:4px;align-items:center}
 .nav a{padding:10px 14px;border-radius:8px;text-decoration:none;font-size:14.5px;color:rgba(255,255,255,.78);position:relative}
@@ -260,6 +260,33 @@ h1,h2,h3,h4{font-family:var(--f-tit);line-height:1.15;letter-spacing:-.01em}
 
 
 
+
+
+/* ===== v6: melhore (logo, simulador, como começar) ===== */
+.logo span{color:var(--laranja);font-size:19px;font-weight:600;letter-spacing:0;margin-left:-5px}
+.sim{border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px;background:#fff}
+.site.b .sim{background:#141617;border-color:rgba(255,255,255,.14)}
+.sim-l{font-size:14px;color:var(--g-700);font-weight:500}
+.site.b .sim-l,.site.b .sim-n,.site.b .sim-scale,.site.b .sim-out span{color:rgba(255,255,255,.7)}
+.sim-v{font-family:var(--f-tit);font-weight:600;font-size:40px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sim input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(90deg,#000 var(--p,10%),var(--g-300) var(--p,10%));margin:8px 0 0;cursor:pointer}
+.site.b .sim input[type=range]{background:linear-gradient(90deg,#fff var(--p,10%),#45494A var(--p,10%))}
+.sim input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #000;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.sim input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #000}
+.sim-scale{display:flex;justify-content:space-between;font-size:12.5px;color:var(--g-500)}
+.sim-out{margin-top:12px;padding:20px;border-radius:12px;background:#000;color:#fff;display:flex;flex-direction:column;gap:4px}
+.sim-out span{font-size:13.5px;color:rgba(255,255,255,.7)}
+.sim-out b{font-family:var(--f-tit);font-weight:600;font-size:28px;color:var(--laranja);font-variant-numeric:tabular-nums}
+.site.b .sim-out{background:var(--grafite)}
+.sim-n{font-size:13px;color:var(--g-500);line-height:1.5}
+.sim .btn{align-self:flex-start;margin-top:8px}
+.comeco{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,.16);counter-reset:none}
+.comeco li{padding:28px 24px 8px 0;position:relative}
+.comeco li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#fff}
+.comeco li:last-child::before{background:var(--laranja);box-shadow:0 0 0 4px rgba(230,126,34,.25)}
+.comeco span{display:block;font-family:var(--f-tit);font-size:13px;font-weight:600;color:rgba(255,255,255,.6);margin-bottom:8px}
+.comeco b{font-family:var(--f-tit);font-weight:600;font-size:19px;line-height:1.3}
+@container (max-width:640px){.site .comeco{grid-template-columns:1fr;border-top:0;border-left:1px solid rgba(255,255,255,.16);margin-left:4px}.site .comeco li{padding:0 0 28px 24px}.site .comeco li::before{top:6px;left:-5px}.sim{padding:24px 20px}.sim-v{font-size:32px}.sim .btn{align-self:stretch;justify-content:center}}
 
 /* ===== v5: passada unslop completa (direção: exata, sóbria, segura; mundo: porto, contêiner, rota; assinatura: a rota laranja) ===== */
 /* Tipo: pesos 500 a 600, sem 700 nos títulos; hierarquia por tamanho */
@@ -489,7 +516,7 @@ const I = {
   x:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 };
 /* Marca provisória: bússola simples + nome (logo oficial em SVG a receber) */
-const MARCA = '<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M16 6l3.5 10L16 26l-3.5-10z" fill="#E67E22"/><circle cx="16" cy="16" r="2" fill="#000"/></svg>';
+const MARCA = '<svg viewBox="0 0 40 32" fill="none" aria-hidden="true"><rect x="3" y="2" width="34" height="15" rx="1.5" fill="#E67E22"/><path d="M8 4.5v10M12 4.5v10M16 4.5v10M20 4.5v10M24 4.5v10M28 4.5v10M32 4.5v10" stroke="#B85F10" stroke-width="1.4"/><g fill="currentColor"><ellipse cx="13" cy="23" rx="3.4" ry="2.6"/><ellipse cx="19.5" cy="22.5" rx="2.4" ry="2"/><circle cx="25.5" cy="21" r="2.3"/></g><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 25l-2.5 4.5M14 25.2l.8 4.6M19 24.3l-1.6 4.8M20.5 24.3l2.6 4.4M17.5 21l-1-3.6M21.5 21l1.4-3.6M27 19.3l2.6-2.4"/></g></svg>';
 
 /* ================== Dados ================== */
 const FASES = [
@@ -539,7 +566,7 @@ const eb = t => `<p class="eyebrow">${t}</p>`;
 function header(atual, lp){
   return `<header class="hdr ${lp?'lp-hdr':''}" id="hdr"><div class="wrap hdr-in">
     <a class="skip" href="#/${atual}--main">Pular para o conteúdo</a>
-    ${lp?`<span class="logo">${MARCA}Wayfinder<span>COMEX</span></span>`:`<a href="#/home" class="logo" aria-label="Wayfinder Comex, página inicial">${MARCA}Wayfinder<span>COMEX</span></a>`}
+    ${lp?`<span class="logo">${MARCA}Wayfinder<span>Comex</span></span>`:`<a href="#/home" class="logo" aria-label="Wayfinder Comex, página inicial">${MARCA}Wayfinder<span>Comex</span></a>`}
     ${lp?'':`<nav class="nav" aria-label="Principal">${NAV.map(([r,t])=>`<a href="#/${r}" ${atual===r?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`}
     <a href="${lp?'#/lp-reducao-de-custo/form':'#/contato'}" class="btn">Diagnóstico gratuito</a>
     ${lp?'':`<button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav">${I.menu}</button>`}
@@ -549,7 +576,7 @@ function header(atual, lp){
 }
 function footer(){
   return `<footer class="ftr"><div class="wrap"><div class="ftr-g">
-    <div><a href="#/home" class="logo" style="color:#fff">${MARCA}Wayfinder<span>COMEX</span></a><p style="margin-top:16px;max-width:32ch">BPO de importação para empresas brasileiras. A complexidade é nossa. O lucro é seu.</p></div>
+    <div><a href="#/home" class="logo" style="color:#fff">${MARCA}Wayfinder<span>Comex</span></a><p style="margin-top:16px;max-width:32ch">BPO de importação para empresas brasileiras. A complexidade é nossa. O lucro é seu.</p></div>
     <div><h4>Navegue</h4>${NAV.map(([r,t])=>`<a href="#/${r}">${t}</a>`).join('')}</div>
     <div><h4>Solução</h4><a href="#/solucao">Como funciona</a><a href="#/solucao--entregas">O que entregamos</a><a href="#/segmentos">Para quem é</a><a href="#/lp-reducao-de-custo">Redução de custo</a></div>
     <div><h4>Contato</h4><a href="mailto:${CONFIG.email}">${CONFIG.email}</a><p style="padding-top:8px">${CONFIG.endereco}</p></div>
@@ -645,6 +672,24 @@ P.home = () => `
   <div class="actions"><a href="#/sobre" class="btn btn-g">Conheça a Wayfinder ${I.seta}</a></div></div>
 </div></section>
 
+<section class="sec cl" id="simule"><div class="wrap split">
+  <div class="sticky rv">${eb('Simule')}<h2 class="h2">Quanto da sua compra pode <span class="km">ficar na sua margem</span></h2><p class="lead" style="margin-top:16px">Arraste para o valor que a sua empresa compra por ano, no mercado interno, do produto que pensa em importar.</p></div>
+  <div class="sim rv">
+    <label for="sim-r" class="sim-l">Compra anual do produto</label>
+    <output id="sim-v" class="sim-v">R$ 1.200.000</output>
+    <input type="range" id="sim-r" min="200000" max="10000000" step="100000" value="1200000" aria-describedby="sim-n">
+    <div class="sim-scale"><span>R$ 200 mil</span><span>R$ 10 milhões</span></div>
+    <div class="sim-out"><span>Redução de referência, com a média de até 30%</span><b id="sim-e">até R$ 360.000 por ano</b></div>
+    <p class="sim-n" id="sim-n">Conta ilustrativa com a redução média de até 30% informada pela Wayfinder. O valor do seu caso sai no diagnóstico gratuito, com o custo real em reais.</p>
+    <a href="#/contato" class="btn btn-p">Calcular o meu caso no diagnóstico ${I.seta}</a>
+  </div>
+</div></section>
+
+<section class="sec graf"><div class="wrap">
+  <div class="rv">${eb('Como começar')}<h2 class="h2">Quatro passos, <span class="k">sem enrolação</span></h2></div>
+  <ol class="comeco rv">${['Diagnóstico gratuito','Reunião estratégica com o Guilherme','Proposta personalizada','Início do projeto'].map((t,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span><b>${t}</b></li>`).join('')}</ol>
+</div></section>
+
 <section class="sec-t cl2"><div class="wrap"><div class="prova rv">${eb('Quem já importa com a Wayfinder')}<p>Cases, depoimentos e logos de clientes entram aqui <span class="ex">conteúdo a receber da Wayfinder</span></p></div></div></section>
 
 <section class="sec cl"><div class="wrap split">
@@ -735,6 +780,8 @@ function bind(){
   const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:SC,threshold:.12});
   $$('.rv',SITE).forEach(el=>io.observe(el));
   if (document.documentElement.classList.contains('cap')) $$('.rv',SITE).forEach(el=>el.classList.add('in'));
+  /* simulador ilustrativo */
+  const sr=$('#sim-r',SITE); if(sr){const fmt=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');const up=()=>{const v=+sr.value;$('#sim-v',SITE).textContent=fmt(v);$('#sim-e',SITE).textContent='até '+fmt(v*.3)+' por ano';sr.style.setProperty('--p',((v-sr.min)/(sr.max-sr.min)*100)+'%')};sr.oninput=up;up()}
   /* abas */
   $$('[role=tablist]',SITE).forEach(tl=>{const tabs=$$('[role=tab]',tl), wrap=tl.parentElement;
     const sel=i=>{tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});$$('[role=tabpanel]',wrap).forEach((p,k)=>p.hidden=k!==i)};
