@@ -398,6 +398,8 @@ h1,h2,h3,h4{font-weight:600;line-height:1.15;letter-spacing:-.015em}
 .ptab th{text-align:left;font-size:var(--fs-sm);font-weight:500;color:var(--t3);padding:10px 12px;border-bottom:1px solid var(--line)}
 .ptab td{padding:14px 12px;border-bottom:1px solid var(--line)}
 .ptab td.dest{font-weight:600;color:var(--acc-ink)}
+.ptab td.num,.ptab td.dest,.res-t td.num,.res-t td.dest,.docs small{white-space:nowrap}
+.docs li>small{white-space:normal;text-align:right}
 .preco-t .nota{margin-top:16px;font-size:var(--fs-sm);color:var(--t3)}
 .cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .cmp-l{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -436,6 +438,8 @@ fieldset.fg{border:0;padding:0;min-width:0}
   .seg{display:flex}
   .seg button{flex:1 1 auto;padding:8px 10px;font-size:var(--fs-sm)}
   .grade td.qe{display:none}
+  .grade td:first-child{width:auto}
+  .grade th:first-child,.grade td:first-child{padding-right:4px}
   .pt b{font-size:var(--fs-3xl)}
 }
 
@@ -465,7 +469,7 @@ fieldset.fg{border:0;padding:0;min-width:0}
 .svc small{display:block;margin-top:8px;color:var(--t3);font-size:var(--fs-sm)}
 .parc .card small{color:var(--t3);font-size:var(--fs-sm)}
 @container (max-width:900px){.svc,.esp.c3{grid-template-columns:1fr 1fr}.pessoas{grid-template-columns:1fr}}
-@container (max-width:600px){.svc{grid-template-columns:1fr}.res-t th:nth-child(n+2),.res-t td{font-size:var(--fs-sm)}}
+@container (max-width:600px){.svc{grid-template-columns:1fr}.res-t th:nth-child(n+2),.res-t td{font-size:var(--fs-sm)}.res-t th,.res-t td{padding:12px 6px!important}.res-t th:first-child,.res-t td:first-child{padding-left:12px!important}}
 
 /* fotos reais */
 .ft{display:block;width:100%;height:100%;object-fit:cover}
@@ -552,11 +556,11 @@ fieldset.fg{border:0;padding:0;min-width:0}
 .num-rail button .num{font-size:var(--fs-sm);padding-top:2px}
 .num-rail i{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--acc-ink);transform:scaleX(0);transform-origin:left}
 .num-idx{font-size:var(--fs-sm);color:var(--t3);margin-bottom:8px}
-.odo{display:flex;align-items:flex-end;font-size:clamp(88px,15cqi,200px);font-weight:600;line-height:.86;letter-spacing:-.05em;height:.9em;overflow:hidden;color:var(--t1)}
-.odo .ch{display:inline-block;height:.9em;overflow:hidden}
-.odo .col{display:flex;flex-direction:column;transition:transform 1s cubic-bezier(.16,1,.3,1)}
-.odo .col span{display:block;height:.9em;line-height:.9}
-.odo .pre{font-size:.3em;font-weight:500;color:var(--t3);align-self:flex-start;margin-right:.2em;padding-top:.25em;letter-spacing:0}
+.odo{display:flex;align-items:flex-end;font-size:clamp(88px,15cqi,200px);font-weight:600;line-height:1.1;letter-spacing:-.05em;height:1.1em;overflow:hidden;color:var(--t1)}
+.odo .ch{display:inline-block;height:1.1em;overflow:hidden}
+.odo .col{display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.odo .col span{display:block;height:1.1em;line-height:1.1}
+.odo .pre{font-size:.3em;font-weight:500;color:var(--t3);align-self:flex-start;margin-right:.2em;padding-top:.7em;letter-spacing:0}
 .num-cap{font-size:var(--fs-3xl);color:var(--t2);margin-top:24px;max-width:24ch;line-height:1.25}
 .num-lista{display:none;list-style:none}
 .num-sec.estatico .num-g{grid-template-columns:1fr}
@@ -734,7 +738,12 @@ fieldset.fg{border:0;padding:0;min-width:0}
   .grade-tabs .lg{display:none}
   .esp div{padding-right:0}
   .wa-f{bottom:16px;right:16px;width:52px;height:52px}
-  .wa-dock.up .wa-f{bottom:84px}
+  .wa-dock.up .wa-f{opacity:0;pointer-events:none;transform:scale(.9)}
+  .mcta{display:flex!important;gap:8px}
+  .mcta .btn{flex:1}
+  .mcta-wa{flex:none;width:48px;min-height:48px;border-radius:var(--r-ctl);background:var(--ok);color:#fff;display:grid;place-items:center}
+  .mcta-wa svg{width:24px;height:24px}
+  .mq-h{flex-direction:column;align-items:flex-start;gap:8px}
   .mcta{display:block;position:sticky;bottom:0;z-index:25;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s var(--ease)}
   .mcta.on{transform:none}
   .mcta .btn{width:100%;justify-content:center}
@@ -1569,7 +1578,7 @@ function render(){
   const mc = lp ? [`#/${r}--form`, LPCTA[r][1]] : ['#/associe-se','Quero me associar'];
   SITE.innerHTML = header(r, lp) + `<main id="main">${P[r]()}</main>` + footer() +
     `<div class="wa-dock" id="wad"><a class="wa-f" href="${waT('Olá! Vim pelo site da ASUFEPAR.')}" target="_blank" rel="noopener" aria-label="Falar com a ASUFEPAR no WhatsApp">${I.wa}</a></div>` +
-    (r==='obrigado'?'':`<div class="mcta" id="mcta" inert><a href="${mc[0]}" class="btn">${mc[1]}</a></div>`);
+    (r==='obrigado'?'':`<div class="mcta" id="mcta" inert><a href="${mc[0]}" class="btn">${mc[1]}</a><a class="mcta-wa" href="${waT('Olá! Vim pelo site da ASUFEPAR.')}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${I.wa}</a></div>`);
   document.title = 'ASUFEPAR · ' + (PAGES.find(p=>p[0]===r)||[,'Página'])[1];
   bind();
   const alvo = anc && document.getElementById(anc);
@@ -1696,7 +1705,9 @@ function imersivo(){
   /* holofote que segue o mouse */
   $$('.tile, .card, .socio a, .chk',SITE).forEach(e=>e.classList.add('spot'));
   /* títulos entram linha a linha (SplitText) */
-  if(!calmo()&&window.SplitText){const t0=$('main section',SITE);$$('main h1, .sec-h h2',SITE).forEach(h=>{const top=t0&&t0.contains(h);const sp=new SplitText(h,{type:'lines',mask:'lines'});gsap.from(sp.lines,{yPercent:110,duration:.9,stagger:.08,ease:'power4.out',delay:top?.12:0,scrollTrigger:top?null:{trigger:h,start:'top 88%',once:true}})})}
+  if(!calmo()&&window.SplitText){const t0=$('main section',SITE);$$('main h1, .sec-h h2',SITE).forEach(h=>{const top=t0&&t0.contains(h);gsap.set(h,{autoAlpha:0});
+    const go=()=>document.fonts.ready.then(()=>{if(!h.isConnected)return;const sp=new SplitText(h,{type:'lines',mask:'lines'});gsap.set(h,{autoAlpha:1});gsap.from(sp.lines,{yPercent:110,duration:.9,stagger:.08,ease:'power4.out',delay:top?.12:0,onComplete:()=>sp.revert()})});
+    if(top) go(); else ScrollTrigger.create({trigger:h,start:'top 92%',once:true,onEnter:go})})}
   /* parallax da foto do hero + ondas */
   const pool=$('.pool',SITE); if(pool&&!calmo()){const im=$('img.water',pool);gsap.to(im,{yPercent:6,ease:'none',scrollTrigger:{trigger:pool,start:'top top',end:'bottom top',scrub:true}});gsap.to($('.hoje',pool),{y:-40,ease:'none',scrollTrigger:{trigger:pool,start:'top 20%',end:'bottom top',scrub:true}});ondas(pool)}
   /* números: etapas fixadas com odômetro */
@@ -1719,7 +1730,7 @@ function ondas(pool){
   setTimeout(()=>{add(W*.42,H*.55,1.2);setTimeout(()=>add(W*.6,H*.62),350)},900);
 }
 function odoSet(el,n){el.innerHTML='';if(n.pre){const p=document.createElement('span');p.className='pre';p.textContent=n.pre.trim();el.appendChild(p)}const cols=[];
-  [...n.v].forEach((c,k)=>{const w=document.createElement('span');w.className='ch';const col=document.createElement('span');col.className='col';for(let d=0;d<10;d++){const s=document.createElement('span');s.textContent=d;col.appendChild(s)}col.style.transitionDelay=(k*70)+'ms';w.appendChild(col);el.appendChild(w);cols.push([col,+c])});
+  [...n.v].forEach((c,k)=>{const w=document.createElement('span');w.className='ch';const col=document.createElement('span');col.className='col';for(let d=0;d<10;d++){const s=document.createElement('span');s.textContent=d;col.appendChild(s)}col.style.transitionDelay=(k*50)+'ms';w.appendChild(col);el.appendChild(w);cols.push([col,+c])});
   requestAnimationFrame(()=>requestAnimationFrame(()=>cols.forEach(([c,d])=>c.style.transform=`translateY(${-d*10}%)`)))}
 function numeros(ns){
   const odo=$('.odo',ns),cap=$('.num-cap',ns),idx=$('.num-idx',ns),sr=$('#num-sr',ns),lis=$$('.num-rail li',ns);let cur=-1;
