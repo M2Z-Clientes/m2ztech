@@ -581,14 +581,21 @@ kbd{font-family:inherit;font-size:10px;letter-spacing:.06em;border:1px solid var
 .dna-bar i{position:absolute;inset:0;background:var(--ct-ink-0);transform:scaleX(0);transform-origin:left}
 .dna-map{position:relative;width:min(560px,100%);aspect-ratio:1;margin:0 auto;list-style:none;padding:0}
 .arm{position:absolute;background:var(--ct-border-strong);z-index:0}
+.arm::after{content:"";position:absolute;inset:0;background:var(--ct-ink-0);transform:scale(var(--fx,0),var(--fy,0));transform-origin:inherit}
+.arm.t,.arm.b{--fx:1}.arm.l,.arm.r{--fy:1}
 .arm.t,.arm.b{left:50%;width:1px;height:33%}.arm.t{top:17%;transform-origin:50% 100%}.arm.b{top:50%;transform-origin:50% 0}
 .arm.l,.arm.r{top:50%;height:1px;width:33%}.arm.l{left:17%;transform-origin:100% 50%}.arm.r{left:50%;transform-origin:0 50%}
 .dna-orbit{position:absolute;inset:0;z-index:0;pointer-events:none}
 .dna-orbit svg{width:100%;height:100%;overflow:visible}
-.dna-orbit circle{fill:none;stroke:var(--ct-border-strong);stroke-width:.2;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:50% 50%}
+.dna-orbit circle{fill:none;stroke:var(--ct-border-strong);stroke-width:.2;transform:rotate(-90deg);transform-origin:50% 50%}
+.dna-orbit circle.lit{stroke:var(--ct-ink-0);stroke-dasharray:1;stroke-dashoffset:1}
 .dn{position:absolute;z-index:1;width:34%;aspect-ratio:1;border-radius:50%;border:1px solid var(--ct-border-strong);
   background:var(--ct-surface-raised);display:grid;place-content:center;gap:6px;text-align:center;padding:5%;
-  transition:border-color 300ms var(--ct-ease-standard),background-color 300ms var(--ct-ease-standard);will-change:transform,opacity}
+  transition:border-color 400ms var(--ct-ease-standard),background-color 400ms var(--ct-ease-standard),opacity 500ms var(--ct-ease-standard),transform 600ms var(--ct-ease-out)}
+.dna-map[data-focus] .dn:not(.c){opacity:.5}
+.dna-map[data-focus] .dn.on{opacity:1;transform:scale(1.05);border-color:var(--ct-ink-0);background:#242424}
+.dna-map[data-focus="all"] .dn:not(.c){opacity:1}
+.dna-map[data-focus="c"] .dn.c::after{animation:dnaPulse 2.4s var(--ct-ease-out) infinite}
 .dn:hover,.dn.on{border-color:var(--ct-text-primary)}
 .dn-t{font-size:clamp(13px,1.25vw,16px);font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin:0;line-height:1.2}
 .dn-d{font-size:clamp(12px,1.05vw,14px);line-height:1.35;color:var(--ct-text-secondary);margin:0}
@@ -597,12 +604,13 @@ kbd{font-family:inherit;font-size:10px;letter-spacing:.06em;border:1px solid var
 .dn.c{left:34%;top:34%;width:32%;z-index:2;background:var(--ct-ink-0);border-color:var(--ct-ink-0);color:var(--ct-ink-950)}
 .dn.c .dn-t{font-size:clamp(16px,1.7vw,22px);letter-spacing:.08em}
 .dn.c .dn-d{color:var(--ct-ink-700);text-transform:uppercase;font-size:11px;letter-spacing:.08em}
-.dn.c::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--ct-ink-0);opacity:0;transform:scale(1);pointer-events:none}
-.dna-map.built .dn.c::after{animation:dnaPulse 2.4s var(--ct-ease-out) 1}
-@keyframes dnaPulse{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.dn::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--ct-ink-0);opacity:0;pointer-events:none}
+.dna-map[data-focus] .dn.on::after{animation:dnaPulse 2.2s var(--ct-ease-out) infinite}
+.dna-map[data-focus="all"] .dn.c::after{animation:dnaPulse 2.4s var(--ct-ease-out) 1}
+@keyframes dnaPulse{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
 /* desktop alto: seção fixa enquanto o diagrama se monta */
 @media(min-width:1001px) and (min-height:680px){
-  .dna{height:300vh}
+  .dna{height:240vh}
   .dna-stick{position:sticky;top:0;height:100vh;height:100svh;padding:0;display:flex;align-items:center;overflow:hidden}
   .dna-stick > .wrap{width:100%}
 }
@@ -611,13 +619,15 @@ kbd{font-family:inherit;font-size:10px;letter-spacing:.06em;border:1px solid var
   .dna-step{display:none}
   .dna-map{aspect-ratio:auto;display:flex;flex-direction:column;width:100%}
   .arm,.dna-orbit{display:none}
-  .dna-map::before{content:"";position:absolute;left:24px;top:176px;bottom:44px;width:1px;background:var(--ct-border-strong);transform-origin:50% 0;transform:scaleY(var(--dl,1))}
+  .dna-map::before{content:"";position:absolute;left:24px;top:176px;bottom:44px;width:1px;background:var(--ct-border-strong);}
   .dna-map .dn{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;aspect-ratio:auto;border-radius:12px;text-align:left;place-content:start;
     padding:16px 16px 16px 56px;margin-top:12px;background:var(--ct-surface-raised)}
   .dn::before{content:"";position:absolute;left:19px;top:22px;width:11px;height:11px;border-radius:50%;border:1px solid var(--ct-border-strong);background:var(--ct-surface-base)}
   .dna-map .dn.c{order:-1;margin:0 auto 8px;background:var(--ct-ink-0);border-color:var(--ct-ink-0);width:168px;aspect-ratio:1;border-radius:50%;text-align:center;place-content:center;padding:16px}
   .dna-map .dn.c::before{display:none}
   .dn.t{order:1}.dn.r{order:2}.dn.l{order:3}.dn.b{order:4}
+  .dna-map[data-focus] .dn.on{transform:none}
+  .dna-map[data-focus] .dn.on:not(.c)::after{animation:none}
 }
 .ident{padding:var(--ct-section) 0;border-top:1px solid var(--ct-border-subtle)}
 .id-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ct-border-subtle)}
@@ -734,7 +744,7 @@ kbd{font-family:inherit;font-size:10px;letter-spacing:.06em;border:1px solid var
 </section>
 
 <!-- ================= 02 O GRUPO — BIG NUMBERS ================= -->
-<section class="dna" id="dna" data-nm="Nosso DNA">
+<section class="dna" id="dna" style="overflow-x:clip" data-nm="Nosso DNA">
   <div class="dna-stick">
   <div class="wrap dna-wrap">
     <div>
@@ -751,7 +761,7 @@ kbd{font-family:inherit;font-size:10px;letter-spacing:.06em;border:1px solid var
     </div>
     <div class="dna-fig">
       <ul class="dna-map" id="dnaMap" aria-label="DNA do Grupo Catalisti: Catalisti ao centro, conectado a Tecnologia, Marketing, Audiovisual e Inovação">
-        <li class="dna-orbit" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="33" pathLength="1"/></svg></li>
+        <li class="dna-orbit" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="33"/><circle class="lit" cx="50" cy="50" r="33" pathLength="1"/></svg></li>
         <li class="arm t" aria-hidden="true"></li><li class="arm r" aria-hidden="true"></li><li class="arm l" aria-hidden="true"></li><li class="arm b" aria-hidden="true"></li>
         <li class="dn c"><p class="dn-t">Catalisti</p><p class="dn-d">Conexão e crescimento</p></li>
         <li class="dn t" data-i="0"><p class="dn-t">Tecnologia</p><p class="dn-d">Infraestrutura e experiências digitais</p><p class="dn-e">M2Z Creative Tech</p></li>
@@ -1332,55 +1342,44 @@ function pinProgress(el){
 const vItems = $$('#vlist li'), words = $$('#purpose .w');
 let lastVal = -1;
 
-/* ---------- NOSSO DNA: centro surge, braços crescem, frentes saem do centro, órbita fecha ---------- */
+/* ---------- NOSSO DNA: tudo visível desde a chegada; a rolagem guia o olhar (centro → cada frente → conexão) ---------- */
 const dna = (function(){
   const sec = $('#dna'), map = $('#dnaMap'), lines = $$('#dnaH .ln > span');
-  const c = $('.dn.c', map), nodes = [0,1,2,3].map(i => $(`.dn[data-i="${i}"]`, map));
-  const arms = ['t','r','l','b'].map(k => $('.arm.' + k, map)), orbit = $('.dna-orbit circle', map);
-  const dir = [[0,1],[-1,0],[1,0],[0,-1]];          // de onde cada frente vem (rumo ao centro)
+  const nodes = [0,1,2,3].map(i => $(`.dn[data-i="${i}"]`, map));
+  const arms = ['t','r','l','b'].map(k => $('.arm.' + k, map)), orbit = $('.dna-orbit circle.lit', map);
   const names = ['Tecnologia','Marketing, aquisição e inteligência comercial','Audiovisual','Inovação'];
-  let timed = false, played = false;
+  let played = false, lastF = null;
   const pinned = () => getComputedStyle($('.dna-stick')).position === 'sticky';
+  // pp: 0–.14 centro · .14–.80 uma frente por vez · .80–1 conexão de todas
   function set(enter, pp){
-    const list = VW <= 640;
-    lines.forEach((l, k) => { const e = ease(clamp((enter - .3 - k * .1) / .4)); l.style.transform = `translateY(${(1 - e) * 105}%)`; });
-    const ec = ease(clamp((enter - .45) / .45));
-    c.style.opacity = ec; c.style.transform = `scale(${.72 + .28 * ec})`;
-    let cur = -1;
-    nodes.forEach((n, i) => {
-      const st = .04 + i * .17, a = clamp((pp - st) / .09), e = ease(clamp((pp - st - .05) / .13));
-      if (arms[i]) arms[i].style.transform = (i === 1 || i === 2) ? `scaleX(${a})` : `scaleY(${a})`;
-      const d = list ? 0 : (1 - e) * 92;
-      n.style.opacity = e;
-      n.style.transform = list ? `translateY(${(1 - e) * 16}px)` : `translate(${dir[i][0] * d}%, ${dir[i][1] * d}%) scale(${.6 + .4 * e})`;
-      if (e > .5) cur = i;
+    lines.forEach((l, k) => { const e = ease(clamp((enter - .2 - k * .1) / .35)); l.style.transform = `translateY(${(1 - e) * 105}%)`; });
+    const seg = (pp - .14) / .66, cur = pp < .14 ? -1 : Math.min(3, Math.floor(seg * 4));
+    const all = pp >= .8, f = pp <= 0 ? null : all ? 'all' : cur < 0 ? 'c' : String(cur);
+    if (f !== lastF){ lastF = f; f === null ? map.removeAttribute('data-focus') : map.dataset.focus = f; nodes.forEach((n, i) => n.classList.toggle('on', String(i) === f)); }
+    arms.forEach((a, i) => {
+      const loc = all ? 1 : i < cur ? 1 : i === cur ? ease(clamp((seg * 4 - i) / .55)) : 0;
+      const dirAxis = (i === 1 || i === 2) ? '--fx' : '--fy'; a.style.setProperty(dirAxis, loc);
     });
-    const o = ease(clamp((pp - .74) / .16));
-    orbit.style.strokeDashoffset = 1 - o;
-    map.style.setProperty('--dl', ease(clamp(pp / .75)));
-    const done = o > .98;
-    nodes.forEach((n, i) => n.classList.toggle('on', !done && i === cur));
-    if (done !== map.classList.contains('built')) map.classList.toggle('built', done);
-    $('#dnaN').textContent = pad(done ? 4 : cur + 1) + ' / 04';
-    $('#dnaBar').style.transform = `scaleX(${clamp(pp / .9)})`;
-    $('#dnaNm').textContent = done || cur < 0 ? 'Conexão e crescimento' : names[cur];
+    orbit.style.strokeDashoffset = 1 - ease(clamp((pp - .8) / .16));
+    $('#dnaN').textContent = pad(all ? 4 : cur + 1) + ' / 04';
+    $('#dnaBar').style.transform = `scaleX(${clamp(pp)})`;
+    $('#dnaNm').textContent = all || cur < 0 ? 'Conexão e crescimento' : names[cur];
   }
   function play(){
     if (played) return; played = true;
-    const t0 = performance.now(), D = 2600;
-    (function tick(now){ const t = clamp((now - t0) / D); set(clamp(t * 2.4), clamp((t - .22) / .78)); if (t < 1) requestAnimationFrame(tick); })(t0);
+    const t0 = performance.now(), D = 6500;
+    (function tick(now){ const t = clamp((now - t0) / D); set(1, Math.max(.001, t)); if (t < 1) requestAnimationFrame(tick); })(t0);
   }
   if (reduce){ set(1, 1); return { scroll(){} }; }
   set(0, 0);
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !pinned()) { play(); io.disconnect(); } }), {threshold:.2});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !pinned()) { play(); io.disconnect(); } }), {threshold:.35});
   io.observe(sec);
   return { scroll(){
-    if (!pinned()){ if (!played) set(0, 0); return; }
+    if (!pinned()){ if (!played) set(1, 0); return; }
     const r = sec.getBoundingClientRect();
     set(clamp((VH - r.top) / VH), clamp(-r.top / (r.height - VH)));
   }};
 })();
-
 function onScroll(){
   dna.scroll();
   const y = scrollY, max = document.documentElement.scrollHeight - VH;
