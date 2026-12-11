@@ -556,6 +556,38 @@ kbd{font-family:inherit;font-size:10px;letter-spacing:.06em;border:1px solid var
 @keyframes tout{to{opacity:0;transform:translateX(24px)}}
 
 /* identidade (Plataforma de Marca V1.0) */
+/* ---------- Nosso DNA: diagrama aprovado na Plataforma de Marca ---------- */
+.dna{padding:var(--ct-section) 0;border-top:1px solid var(--ct-border-subtle)}
+.dna-wrap{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
+.dna-wrap .sec-head{margin:0}
+.dna-note{margin-top:28px;padding-top:20px;border-top:1px solid var(--ct-border-subtle);display:grid;gap:8px;max-width:420px}
+.dna-map{position:relative;width:min(560px,100%);aspect-ratio:1;margin:0 auto;list-style:none;padding:0}
+.dna-map::before,.dna-map::after{content:"";position:absolute;background:var(--ct-border-strong);z-index:0}
+.dna-map::before{left:50%;top:17%;bottom:17%;width:1px}
+.dna-map::after{top:50%;left:17%;right:17%;height:1px}
+.dn{position:absolute;z-index:1;width:34%;aspect-ratio:1;border-radius:50%;border:1px solid var(--ct-border-strong);
+  background:var(--ct-surface-raised);display:grid;place-content:center;gap:6px;text-align:center;padding:5%;
+  transition:border-color 200ms var(--ct-ease-standard),background-color 200ms var(--ct-ease-standard)}
+.dn:hover{border-color:var(--ct-text-primary)}
+.dn-t{font-size:clamp(13px,1.25vw,16px);font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin:0;line-height:1.2}
+.dn-d{font-size:clamp(12px,1.05vw,14px);line-height:1.35;color:var(--ct-text-secondary);margin:0}
+.dn-e{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ct-text-muted);margin:4px 0 0}
+.dn.t{left:33%;top:0}.dn.b{left:33%;bottom:0}.dn.l{left:0;top:33%}.dn.r{right:0;top:33%}
+.dn.c{left:34%;top:34%;width:32%;background:var(--ct-ink-0);border-color:var(--ct-ink-0);color:var(--ct-ink-950)}
+.dn.c .dn-t{font-size:clamp(16px,1.7vw,22px);letter-spacing:.08em}
+.dn.c .dn-d{color:var(--ct-ink-700);text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+@media(max-width:1000px){.dna-wrap{grid-template-columns:1fr;gap:48px}}
+@media(max-width:640px){
+  .dna-map{aspect-ratio:auto;display:flex;flex-direction:column;width:100%}
+  .dna-map::after{display:none}
+  .dna-map::before{left:24px;top:176px;bottom:44px}
+  .dna-map .dn{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;aspect-ratio:auto;border-radius:12px;text-align:left;place-content:start;
+    padding:16px 16px 16px 56px;margin-top:12px;background:var(--ct-surface-raised)}
+  .dn::before{content:"";position:absolute;left:19px;top:22px;width:11px;height:11px;border-radius:50%;border:1px solid var(--ct-border-strong);background:var(--ct-surface-base)}
+  .dna-map .dn.c{order:-1;margin:0 auto 8px;background:var(--ct-ink-0);border-color:var(--ct-ink-0);width:168px;aspect-ratio:1;border-radius:50%;text-align:center;place-content:center;padding:16px}
+  .dna-map .dn.c::before{display:none}
+  .dn.t{order:1}.dn.r{order:2}.dn.l{order:3}.dn.b{order:4}
+}
 .ident{padding:var(--ct-section) 0;border-top:1px solid var(--ct-border-subtle)}
 .id-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ct-border-subtle)}
 .id-grid > div{padding:32px 32px 32px 0;display:grid;gap:14px;align-content:start}
@@ -671,6 +703,29 @@ kbd{font-family:inherit;font-size:10px;letter-spacing:.06em;border:1px solid var
 </section>
 
 <!-- ================= 02 O GRUPO — BIG NUMBERS ================= -->
+<section class="dna" id="dna" data-nm="Nosso DNA">
+  <div class="wrap dna-wrap">
+    <div>
+      <div class="sec-head">
+        <p class="label" data-rv>Nosso DNA</p>
+        <h2 class="d2" data-rv style="--d:80ms">Três especialidades.<br><span class="recede">Uma frente de inovação.</span></h2>
+        <p class="lg" data-rv style="--d:160ms">Três especialidades estabelecidas e uma frente estratégica de desenvolvimento. Inovação também está presente transversalmente em todas as empresas.</p>
+      </div>
+      <div class="dna-note" data-rv style="--d:220ms">
+        <p class="sm">Cada empresa mantém sua identidade, especialização e autonomia. A contratação pode ser independente; a integração não é obrigatória.</p>
+        <p class="sm recede">O DNA orienta o posicionamento, não representa uma estrutura societária ou um organograma de cargos.</p>
+      </div>
+    </div>
+    <ul class="dna-map" data-rv style="--d:120ms" aria-label="DNA do Grupo Catalisti: Catalisti ao centro, conectado a Tecnologia, Marketing, Audiovisual e Inovação">
+      <li class="dn c"><p class="dn-t">Catalisti</p><p class="dn-d">Conexão e crescimento</p></li>
+      <li class="dn t"><p class="dn-t">Tecnologia</p><p class="dn-d">Infraestrutura e experiências digitais</p><p class="dn-e">M2Z Creative Tech</p></li>
+      <li class="dn r"><p class="dn-t">Marketing</p><p class="dn-d">Aquisição e inteligência comercial</p><p class="dn-e">NineTwo</p></li>
+      <li class="dn l"><p class="dn-t">Audiovisual</p><p class="dn-d">Comunicação e narrativa</p><p class="dn-e">Motin Films</p></li>
+      <li class="dn b"><p class="dn-t">Inovação</p><p class="dn-d">Produtos, SaaS, IA e novos negócios</p><p class="dn-e">Frente estratégica</p></li>
+    </ul>
+  </div>
+</section>
+
 <section class="ident" id="identidade" data-nm="Identidade">
   <div class="wrap">
     <div class="sec-head">
@@ -1426,6 +1481,7 @@ function resetForm(){ form.reset(); $('#formCard').classList.remove('sent'); ['n
    ================================================================= */
 const CMDS = [
   {g:'Navegar', t:'Início', ic:'i-arrow', run:() => scrollToEl($('#inicio'))},
+  {g:'Navegar', t:'Nosso DNA', ic:'i-arrow', run:() => scrollToEl($('#dna'))},
   {g:'Navegar', t:'Identidade da marca', ic:'i-arrow', run:() => scrollToEl($('#identidade'))},
   {g:'Navegar', t:'O Grupo', ic:'i-arrow', run:() => scrollToEl($('#grupo'))},
   {g:'Navegar', t:'Clientes', ic:'i-arrow', run:() => scrollToEl($('#clientes'))},
