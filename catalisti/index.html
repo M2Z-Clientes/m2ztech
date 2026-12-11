@@ -416,46 +416,6 @@ kbd{font-family:inherit;font-size:10px;letter-spacing:.06em;border:1px solid var
 }
 
 /* =====================================================================
-   05 CASES — cartões empilhados (sticky stack)
-   ===================================================================== */
-.cases{padding:var(--ct-section) 0 calc(var(--ct-section) / 2);border-top:1px solid var(--ct-border-subtle)}
-.stack{display:grid;gap:40px;padding-bottom:10vh}
-.case{position:sticky;top:calc(112px + var(--i) * 22px)}
-.case-card{background:var(--ct-surface-raised);border:1px solid var(--ct-border-subtle);box-shadow:var(--ct-shadow-card),var(--ct-shadow-emboss);
-  display:grid;grid-template-columns:5fr 7fr;min-height:min(560px,72vh);transform-origin:50% 0;will-change:transform;position:relative;overflow:hidden}
-.case-card .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3}
-.case-l{padding:40px;display:flex;flex-direction:column;gap:20px;border-right:1px solid var(--ct-border-subtle)}
-.case-l .who{display:flex;align-items:center;gap:16px}
-.mono{width:48px;height:48px;border-radius:999px;border:1px solid var(--ct-border-strong);display:grid;place-items:center;font-weight:500;font-size:15px;letter-spacing:.04em;background:var(--ct-surface-base)}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.case-l .desc{font-size:clamp(1.15rem,1.6vw,1.4rem);font-weight:300;line-height:1.4;color:var(--ct-text-primary);letter-spacing:-.01em;margin:0}
-.case-l .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.case-r{display:grid;grid-template-rows:1fr auto}
-.case-img{position:relative;overflow:hidden;border-bottom:1px solid var(--ct-border-subtle);min-height:200px;
-  background:linear-gradient(180deg,#232323,#0d0d0d)}
-.case-img .pl{position:absolute;inset:0;background-size:cover;filter:grayscale(1) contrast(1.2)}
-.case-img .lines{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 59px,rgba(255,255,255,.05) 59px 60px)}
-.case-img .big{position:absolute;left:28px;bottom:16px;font-size:clamp(4rem,9vw,8rem);font-weight:500;letter-spacing:-.05em;line-height:.8;color:rgba(255,255,255,.08);text-transform:uppercase}
-.case-img .gl{position:absolute;inset:0;background:radial-gradient(50% 70% at var(--gx,70%) 20%,rgba(255,255,255,.14),transparent 70%)}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr)}
-.metric{padding:28px 24px;border-right:1px solid var(--ct-border-subtle);display:grid;gap:10px;align-content:start}
-.metric:last-child{border-right:0}
-.metric .ico{width:20px;height:20px;color:var(--ct-text-muted)}
-.metric .v{font-size:clamp(2rem,3.6vw,3.25rem);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.metric .k{font-size:13px;color:var(--ct-text-muted)}
-.metric .mb{height:2px;background:var(--ct-border-subtle);position:relative;margin-top:6px}
-.metric .mb i{position:absolute;inset:0;background:var(--ct-ink-0);transform:scaleX(0);transform-origin:left;transition:transform 1400ms var(--ct-ease-out)}
-.metric.neg .mb i{transform-origin:right}
-.case.in .metric .mb i{transform:scaleX(var(--w))}
-@media(max-width:900px){
-  .case{position:relative;top:auto}
-  .case-card{grid-template-columns:1fr;min-height:0}
-  .case-l{border-right:0;border-bottom:1px solid var(--ct-border-subtle);padding:28px}
-  .metrics{grid-template-columns:1fr 1fr 1fr}
-  .metric{padding:20px 14px}
-}
-
-/* =====================================================================
    06 NOSSA CULTURA — inversão para o claro + zoom + destaque palavra a palavra
    ===================================================================== */
 .cultura{position:relative;height:260vh}
@@ -906,18 +866,6 @@ kbd{font-family:inherit;font-size:10px;letter-spacing:.06em;border:1px solid var
   </div>
 </section>
 
-<!-- ================= 05 CASES ================= -->
-<section class="cases" id="cases" data-nm="Cases">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="label" data-rv>Evidências</p>
-      <h2 class="d2" data-rv style="--d:80ms">Especialização<br><span class="recede">na prática.</span></h2>
-      <p class="sm" data-rv style="--d:160ms">A força individual de empresas especialistas, potencializada pela inteligência coletiva do grupo. Criamos melhores condições para o crescimento, sem prometer resultados garantidos.</p>
-    </div>
-    <div class="stack" id="stack"></div>
-  </div>
-</section>
-
 <!-- ================= 06 NOSSA CULTURA ================= -->
 <section id="cultura" data-nm="Nossa Cultura" data-light>
   <div class="cultura" id="cultPin">
@@ -1209,42 +1157,6 @@ setStat(0);
   $('#mqCount').textContent = CLIENTS.length + ' marcas';
 })();
 
-/* ---------- cases ---------- */
-const CASES = [
-  {n:'Santos', m:'S', tags:['Marketing Digital','Redes Sociais','Performance'],
-   d:'Estratégia completa de marketing digital para a Santos, incluindo gestão de redes sociais, campanhas de performance e criação de conteúdo.',
-   k:[['i-up','Aumento de vendas','+',127,'%',.78],['i-target','Engajamento','+',215,'%',.92],['i-bars','ROI','',3.8,'x',.62]]},
-  {n:'Naport', m:'N', tags:['Geração de Leads','SEO','Google Ads'],
-   d:'Desenvolvimento de estratégia de marketing digital para a Naport, com foco em geração de leads qualificados e aumento de conversões.',
-   k:[['i-up','Novos leads','+',345,'%',.96],['i-target','Conversões','+',89,'%',.58],['i-down','Custo por lead','-',42,'%',.42,1]]},
-  {n:'Vapty', m:'V', tags:['App Marketing','Landing Page','CRM'],
-   d:'Criação e implementação de estratégia de lançamento para o aplicativo Vapty, com foco em aquisição de usuários e retenção.',
-   k:[['i-up','Downloads','+',12,'k',.7],['i-target','Retenção','+',67,'%',.6],['i-down','CAC','-',38,'%',.38,1]]}
-];
-(function(){
-  const st = $('#stack');
-  CASES.forEach((c, i) => {
-    const el = document.createElement('article'); el.className = 'case'; el.style.setProperty('--i', i);
-    el.innerHTML = `<div class="case-card spot"><span class="shade"></span>
-      <div class="case-l">
-        <div class="who"><span class="mono">${c.m}</span><div><p class="label">Case ${pad(i+1)} / ${pad(CASES.length)}</p><h3 class="h1">${c.n}</h3></div></div>
-        <div class="tags">${c.tags.map(t => `<span class="badge">${t}</span>`).join('')}</div>
-        <p class="desc">${c.d}</p>
-        <div class="foot"><a href="#" class="btn btn-secondary btn-sm" data-ext="case completo ${c.n}">Ver case completo<svg class="ico fw"><use href="#i-arrow"/></svg></a></div>
-      </div>
-      <div class="case-r">
-        <div class="case-img"><span class="pl"></span><span class="lines"></span><span class="gl"></span><span class="big">${c.n}</span></div>
-        <div class="metrics">${c.k.map(k => `<div class="metric${k[6] ? ' neg' : ''}"><svg class="ico"><use href="#${k[0]}"/></svg>
-          <span class="v" data-pre="${k[2]}" data-to="${k[3]}" data-suf="${k[4]}">${k[2]}0${k[4]}</span><span class="k">${k[1]}</span><span class="mb"><i style="--w:${k[5]}"></i></span></div>`).join('')}</div>
-      </div></div>`;
-    st.appendChild(el);
-  });
-  const cio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; const el = e.target; el.classList.add('in'); cio.unobserve(el);
-    $$('.v', el).forEach(v => countTo(v, +v.dataset.to, v.dataset.pre, v.dataset.suf, String(v.dataset.to).includes('.') ? 1 : 0));
-  }), {threshold:.35});
-  $$('.case').forEach(c => cio.observe(c));
-})();
 function countTo(el, to, pre = '', suf = '', dec = 0, dur = 1400){
   if (reduce){ el.textContent = pre + to.toFixed(dec) + suf; return; }
   const t0 = performance.now();
@@ -1365,18 +1277,6 @@ function onScroll(){
     $$('.panel').forEach((pn, i) => { const r = pn.getBoundingClientRect(); panelProgress(i, clamp((VH - r.top) / (VH * .9))); });
   }
 
-  /* CASES — pilha */
-  const cases = $$('.case');
-  if (VW > 900) cases.forEach((c, i) => {
-    const card = c.firstElementChild, next = cases[i+1];
-    let cov = 0;
-    if (next){ const nt = next.getBoundingClientRect().top, ct = c.getBoundingClientRect().top; cov = clamp(1 - (nt - ct) / (VH * .8)); }
-    // empilhamento acumulado: quanto mais cartões cobrem, menor
-    let depth = 0; for (let k = i + 1; k < cases.length; k++){ const nt = cases[k].getBoundingClientRect().top, ct = c.getBoundingClientRect().top; depth += clamp(1 - (nt - ct) / (VH * .8)); }
-    card.style.transform = `scale(${1 - depth * .045})`;
-    card.querySelector('.shade').style.opacity = depth * .35;
-  });
-
   /* CULTURA — círculo claro + zoom */
   const cPin = $('#cultPin'), cr = cPin.getBoundingClientRect();
   const enter = clamp(1 - cr.top / VH);                // 0 → 1 quando a seção sobe
@@ -1412,7 +1312,7 @@ function onScroll(){
   $('#hudNm').textContent = secs[act].dataset.nm; $('#hudN').textContent = pad(act + 1) + ' / ' + pad(secs.length);
   dots.forEach((d, i) => d.setAttribute('aria-current', i === act ? 'true' : 'false'));
   const id = secs[act].id;
-  const map = {grupo:'grupo', clientes:'grupo', empresas:'empresas', cases:'empresas', cultura:'cultura'};
+  const map = {grupo:'grupo', clientes:'grupo', empresas:'empresas', cultura:'cultura'};
   $$('.nav-links a').forEach(a => a.setAttribute('aria-current', map[id] === a.dataset.sec ? 'true' : 'false'));
 }
 function inLight(){
@@ -1530,7 +1430,6 @@ const CMDS = [
   {g:'Navegar', t:'O Grupo', ic:'i-arrow', run:() => scrollToEl($('#grupo'))},
   {g:'Navegar', t:'Clientes', ic:'i-arrow', run:() => scrollToEl($('#clientes'))},
   {g:'Navegar', t:'Nossas Empresas', ic:'i-arrow', run:() => scrollToEl($('#empresas'))},
-  {g:'Navegar', t:'Cases de sucesso', ic:'i-arrow', run:() => scrollToEl($('#cases'))},
   {g:'Navegar', t:'Nossa Cultura', ic:'i-arrow', run:() => scrollToEl($('#cultura'))},
   {g:'Navegar', t:'Contato', ic:'i-arrow', run:() => scrollToEl($('#contato'))},
   {g:'Empresas', t:'M2Z Creative Tech', ic:'i-grid', r:'01', run:() => VW >= 1024 ? jumpPin(empSec, 1/3) : scrollToEl($('#emp-m2z'))},
