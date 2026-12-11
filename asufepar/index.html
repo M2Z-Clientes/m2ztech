@@ -38,7 +38,9 @@ img,svg{display:block}
 .mapa-box h2{font-weight:500;font-size:22px;margin-bottom:12px}
 .mapa-box li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #eee}
 .mapa-box a{font-weight:500;text-decoration:none}
-.mapa-box small{color:#7A5C2C;text-align:right}
+.mapa-box small{color:#7A5C2C;text-align:right;flex:none;max-width:40%}
+.mapa-box .vem{display:block;font-style:normal;font-size:12px;color:#6B6F80;margin-top:2px;line-height:1.4}
+.mapa-box .mapa-rod{border:0;padding-top:14px;font-size:13px;color:#3A3F55}
 .mapa-box .x{margin-top:16px;padding:10px 16px;border-radius:8px;background:#0D1B2A;color:#fff}
 .intro{position:fixed;inset:0;z-index:300;background:#0D1B2A;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;text-align:center;padding:24px}
 .intro.off{display:none}
@@ -260,6 +262,7 @@ h1,h2,h3,h4{font-weight:600;line-height:1.15;letter-spacing:-.015em}
 .parc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .parc .card{min-height:150px}
 .c2{grid-template-columns:1fr 1fr}
+.esp.c3{grid-template-columns:repeat(3,1fr)}
 .parc .cat-t{font-size:13px;color:var(--t3)}
 .parc b{font-size:18px}
 
@@ -419,6 +422,34 @@ fieldset.fg{border:0;padding:0;min-width:0}
   .pt b{font-size:28px}
 }
 
+/* ===== v4: governança das informações ===== */
+.atual{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t3);margin-top:16px}
+.atual span{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.prose p.atual{font-size:13px;color:var(--t3);margin:16px 0 0}
+.busca{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.busca input,.busca select{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid #8A8FA8;background:var(--bg);color:var(--t1);min-height:44px}
+.busca input{flex:1 1 280px}
+.site.b .busca input,.site.b .busca select{background:var(--s1);border-color:#6C7196}
+.res-t{width:100%;border-collapse:collapse;font-size:16px}
+.res-t th{text-align:left;font-size:13px;font-weight:500;color:var(--t3);padding:10px 12px;border-bottom:1px solid var(--line)}
+.res-t td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.res-t td small{display:block;color:var(--t3);font-size:13px}
+.pessoas{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px}
+.pessoas div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.pessoas span{color:var(--t3);font-size:14px}
+.docs-f{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.docs li{flex-wrap:wrap;row-gap:4px}
+.docs a,.docs small{overflow-wrap:anywhere;min-width:0}
+.docs li[hidden]{display:none}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.svc div{padding:20px;border-radius:12px;background:var(--s1)}
+.svc b{display:block;font-weight:600}
+.svc span{display:block;color:var(--t2);font-size:14px}
+.svc small{display:block;margin-top:8px;color:var(--t3);font-size:13px}
+.parc .card small{color:var(--t3);font-size:13px}
+@container (max-width:900px){.svc,.esp.c3{grid-template-columns:1fr 1fr}.pessoas{grid-template-columns:1fr}}
+@container (max-width:600px){.svc{grid-template-columns:1fr}.res-t th:nth-child(n+2),.res-t td{font-size:14px}}
+
 /* ============ Responsivo (container) ============ */
 @container (max-width:1080px){
   .nav a{padding:8px 8px;font-size:14px}
@@ -452,7 +483,7 @@ fieldset.fg{border:0;padding:0;min-width:0}
   .hdr-in{height:64px}
   .logo small{display:none}
   .sec-h{flex-direction:column;align-items:flex-start;margin-bottom:28px}
-  .tiles,.posts,.cards3,.kv,.esp,.mods,.parc,.steps,.preco,.f2,.ftr-g,.c2{grid-template-columns:1fr}
+  .tiles,.posts,.cards3,.kv,.esp,.mods,.parc,.steps,.preco,.f2,.ftr-g,.c2,.esp.c3{grid-template-columns:1fr}
   .tile{min-height:0}
   .tile.big{min-height:300px}
   .fatos b{font-size:28px}
@@ -549,20 +580,20 @@ const CONFIG = {
 };
 /* Páginas e tipo contratual (proposta M2Z: Home + até 5 páginas simples + 3 landing pages + módulo blog) */
 const PAGES = [
-  ['home','Home','Página Inicial'],
-  ['quem-somos','Quem somos','Página Simples'],
-  ['estrutura','Estrutura e espaços','Página Simples'],
-  ['saude','Espaço Saúde','Página Simples'],
-  ['vantagens','Clube de Vantagens','Página Simples'],
-  ['contato','Contato','Página Simples'],
-  ['academia','Academia','Landing Page'],
-  ['natacao','Natação e piscina térmica','Landing Page'],
-  ['associe-se','Associe-se','Landing Page · 3ª LP a definir com a diretoria'],
-  ['noticias','Notícias','Módulo Blog · opcional'],
-  ['noticia','Notícia (modelo de post)','Módulo Blog · opcional'],
-  ['area-do-associado','Área do associado','Link para o sistema atual'],
-  ['obrigado','Obrigado','Sistema'],
-  ['privacidade','Política de Privacidade','Sistema']
+  ['home','Home','Página Inicial','Home atual (banners feitos com notícias "Destaque")'],
+  ['quem-somos','Quem somos e transparência','Página Simples','Histórico, Gestão 2024-2027, Conselho, Estatuto, Regimento, Demonstrativos (2 páginas duplicadas), LGPD, Colaboradores, Projetos culturais, Jornal'],
+  ['estrutura','Estrutura e espaços','Página Simples','Estrutura, Ginásio, Piscinas, Academia, 4 salas, Lanchonete, Sede, Espaços para eventos + tabela de reservas em PDF'],
+  ['saude','Espaço Saúde','Página Simples','Espaço Saúde, Exame médico, Plano de saúde'],
+  ['vantagens','Clube de Vantagens e parcerias','Página Simples','Clube de Vantagens, Parcerias, notícias "Empresas parceiras"'],
+  ['contato','Contato','Página Simples','Contato (vazia), Contato/Associação, Links úteis, e-mails dos Colaboradores'],
+  ['academia','Academia','Landing Page','Atividades/Academia + tabela de valores 2026 em imagem'],
+  ['natacao','Natação e aquáticas','Landing Page','Atividades/Natação (texto repetido em Estrutura/Piscinas)'],
+  ['associe-se','Associe-se','Landing Page · 3ª LP a definir com a diretoria','Associe-se + proposta de filiação em PDF para imprimir'],
+  ['noticias','Notícias','Módulo Blog · opcional','500 notícias (2014 a 2026), Eventos e Campeonatos (vazias), Jornal'],
+  ['noticia','Notícia (modelo de post)','Módulo Blog · opcional',''],
+  ['area-do-associado','Área do associado','Link para o sistema atual','Login, Minha conta, Checkout e Extrato de débitos (páginas do tema, sem uso)'],
+  ['obrigado','Obrigado','Sistema',''],
+  ['privacidade','Política de Privacidade','Sistema','LGPD (texto genérico)']
 ];
 const NAV = [['academia','Academia'],['natacao','Natação'],['estrutura','Estrutura'],['vantagens','Clube de Vantagens'],['noticias','Notícias'],['contato','Contato']];
 const waT = t => CONFIG.wa+'?text='+encodeURIComponent(t);
@@ -656,20 +687,62 @@ const GRADE_NA={
   Sexta:[['07:00','Hidroginástica','9'],['08:00','Natação adulto','4'],['17:30','Natação infantil','5']],
   Sábado:[['09:00','Natação infantil','7'],['10:00','Natação adulto','6']]
 };
-const POSTS=[
-  ['Eventos','Festa de fim de ano dos associados: inscrições abertas','Confraternização na sede com programação para as famílias. Veja como garantir os convites.','05 dez 2026'],
-  ['Campeonatos','Campeonato interno de futsal tem tabela definida','Oito equipes disputam no ginásio poliesportivo. Confira datas e horários dos jogos.','28 nov 2026'],
-  ['Avisos','Piscina terá manutenção preventiva na última semana do ano','As aulas de natação e hidro voltam na primeira segunda de janeiro.','21 nov 2026'],
-  ['Associação','Assembleia de prestação de contas: o que foi aprovado','Resumo das deliberações e acesso aos demonstrativos financeiros.','30 out 2026'],
-  ['Clube de Vantagens','Novos parceiros com desconto para associados','Gastronomia, educação e saúde: a lista atualizada está no Clube de Vantagens.','16 out 2026'],
-  ['Eventos','Aulão de spinning aberto aos dependentes','Uma manhã de sábado para trazer a família para a sede.','02 out 2026']
+const POSTS=[ /* títulos e datas reais do site atual; categorias na nova organização */
+  ['Assembleias e institucional','Assembleia Geral Ordinária','Convocação e pauta da assembleia dos associados.','21 out 2026'],
+  ['Cultura','3º Encontro de Corais','O Coral Mahú recebe corais convidados na sede.','15 set 2026'],
+  ['Esportes e campeonatos','Tri Revezamento 2026','Prova de revezamento nas atividades aquáticas da associação.','01 jul 2026'],
+  ['Eventos','Festa Junina ASUFEPAR','Programação, comidas típicas e convites para associados e famílias.','11 jun 2026'],
+  ['Avisos e funcionamento','Jogos da Seleção Brasileira: horário de funcionamento','Como fica o horário da sede nos dias de jogo.','11 jun 2026'],
+  ['Assembleias e institucional','Posse do Conselho Deliberativo e Fiscal, mandato 2026-2029','Conheça os conselheiros titulares e suplentes.','12 mai 2026']
 ];
+const CATS_N=['Todas','Eventos','Esportes e campeonatos','Avisos e funcionamento','Assembleias e institucional','Cultura','Clube de Vantagens'];
 const BRL = v => 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const PRECO_AC = {Mensal:[66.50,154.50,139.50], Semestral:[48.50,131.50,118.50], Anual:[41.50,123.50,111.50]}; /* sócio, não sócio, aluno UFPR */
 const PRECO_NA = {'Natação adulto e infantil':{'1x por semana':[93.90,266.90],'2x por semana':[148.90,415.90],'3x por semana':[208.90,469.90]},
   'Hidroginástica':{'2x por semana':[135.90,360.90],'3x por semana':[200.90,418.90]},
   'Hidrobike':{'2x por semana':[148.90,415.90],'3x por semana':[208.90,469.90]}}; /* plano mensal: sócio, não sócio */
-const PARC=[['Gastronomia','Parceiro de gastronomia'],['Educação','Escola de idiomas'],['Saúde','Clínica odontológica'],['Moda','Loja de calçados'],['Serviços','Ótica'],['Educação','Curso preparatório'],['Saúde','Laboratório de análises'],['Gastronomia','Cafeteria']];
+const PARC=[ /* parceiros reais do site atual: Clube de Vantagens + Parcerias num só cadastro */
+  ['Gastronomia','Pizzaria Baggio','10% de desconto','Jardim das Américas'],
+  ['Gastronomia','Panificadora Gustapão','A partir de 10% em pães e doces','Jardim das Américas'],
+  ['Educação','Colégio Modelo','7% nas mensalidades (meio período)','Fundamental ao médio'],
+  ['Educação','Colégio Adventista','10% nas mensalidades',''],
+  ['Educação','Centro Cultural da Espanha','De 5% a 20% em cursos de idiomas','Centro, Curitiba'],
+  ['Saúde e bem-estar','Instituto de Oftalmologia de Curitiba','Condições para associados',''],
+  ['Saúde e bem-estar','Clínica Vanessa Costa','A partir de 10% em estética',''],
+  ['Saúde e bem-estar','Kimura Saúde','Descontos em fisioterapia, RPG e quiropraxia','Centro, Curitiba'],
+  ['Serviços','Instituto Pró Contribuinte','A partir de 10% em isenção e restituição de IR','Aposentado Imposto Zero'],
+  ['Serviços','Mauro Cavalcante e Wagner Advogados','Representação judicial e administrativa','Vínculo profissional'],
+  ['Serviços','Banco Alfa','Empréstimo consignado',''],
+  ['Serviços','Icatu Seguros e Essenciale','Seguro de vida em grupo',''],
+  ['Serviços','CVC Shopping Jardim das Américas','Condições em viagens',''],
+  ['Associações conveniadas','APCEF/PR','Sedes de Caiobá e Porto Rico na baixa temporada','Uso recíproco das estruturas'],
+  ['Associações conveniadas','AVM','Convênio entre associações','']
+];
+const RESERVA={ /* tabela "Valores reservas 2026" (PDF do site atual) */
+  cats:['Sócio','Não sócio','AVM e APCEF'],
+  esp:[['Salão I','até 80 pessoas · 20 mesas e 80 cadeiras',[[580,630],[1050,1100],[787.5,825]]],
+       ['Salão II','até 120 pessoas · 35 mesas e 140 cadeiras',[[710,760],[1370,1460],[1050,1095]]],
+       ['Quiosque Otávio Archanjo de Mello','até 30 pessoas · 2 churrasqueiras e churrasqueira de chão',[[80],[100],[100]]]]
+};
+const SAUDE=[['Studio Pilates','Fisioterapeuta','Seg a sex, 6h às 22h · sáb, 7h às 13h'],['Odontologia','Dentista','Seg a sáb, com agendamento'],['Psicologia','Psicóloga','Ter e qui, 8h às 12h, com agendamento'],['Nutrição','Nutricionista','Sextas, com agendamento'],['Bem-estar e estética','Terapias integrativas','Quartas, 9h às 18h'],['Exames para as atividades','Dermatológico e físico','Terças, a partir das 18h']];
+const DIRETORIA=[['Presidente','Carla Maria Camargo Corrêa'],['Vice-presidente','José Carlos Assunção Belotto'],['Administrativa','Anne Glaucia Hauffe Dias'],['Finanças e Planejamento','Jair José de Lima'],['Patrimônio','Marta Cristine Antunes Ribeiro'],['Social','Hildete de Almeida Galvão'],['Comunicação e Marketing','Carlos Alberto Pereira do Rosário'],['Esportes','Luciana de Siqueira Gomes'],['Atividades Aquáticas','Viviane Milani'],['Saúde e Bem-Estar','Regina Marize Reiner']];
+const CONSELHO={tit:['Elisabete Ferreira','Maria de Jesus de Oliveira','Paulo Cesar Barauce Bento','Angela Cristina Ikeda','Christian Mendez Alcantara','Marcírio da Silva'],sup:['Rubia Carla Barato Plocharski','Simone Pereira','Dozia Svistak']};
+const DOCS=[ /* documentos reais do site atual; no site novo, cadastro com tipo e ano */
+  ['Estatuto e regimento','Estatuto social',''],['Estatuto e regimento','Regimento interno',''],
+  ...[2023,2022,2021,2020,2019].flatMap(a=>[['Demonstrativos financeiros','Balanço patrimonial',a],['Demonstrativos financeiros','DRE',a],['Demonstrativos financeiros','Notas explicativas',a]]),
+  ['Atas e prestação de contas','Posse da Diretoria 2024-2027 e prestação de contas 2024',2024],['Atas e prestação de contas','Prestação de contas',2022],['Atas e prestação de contas','Posse do Conselho 2021-2024',2021],
+  ['Formulários','Proposta de filiação',2025],['LGPD','Política de privacidade',2026]
+];
+function docsAgrupados(){ /* demonstrativos: uma linha por ano com os três arquivos */
+  const out=[],anos={};
+  DOCS.forEach(d=>{if(d[0]==='Demonstrativos financeiros'){(anos[d[2]]=anos[d[2]]||[]).push(d[1])}else out.push(d)});
+  Object.keys(anos).sort((a,b)=>b-a).forEach(a=>out.splice(2+(2023-a),0,['Demonstrativos financeiros','Demonstrativos financeiros',+a,anos[a].join(' · ')+' · PDF']));
+  return out;
+}
+const CONTATOS=[['Filiação e secretaria','recepcao@asufepar.org.br'],['Atividades aquáticas','secretaria_aquaticas@asufepar.org.br'],['Academia e esportes','esportes@asufepar.org.br'],['Financeiro','financeiro@asufepar.org.br'],['Diretoria','asufepar@asufepar.org.br']];
+/* governança: quem responde por cada informação no CMS */
+const atual = (area, data='11/12/2026') => `<p class="atual"><span aria-hidden="true"></span>Atualizado em ${data} · Responsável: Diretoria de ${area}</p>`;
+
 
 /* ================== Componentes ================== */
 const $ = (s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
@@ -767,13 +840,13 @@ function tabelaAc(){
   const ps=Object.keys(PRECO_AC);
   return `<div class="preco-t" data-precos="ac"><div class="seg" role="group" aria-label="Plano">${ps.map((p,i)=>`<button aria-pressed="${i===0}" data-p="${p}">${p}${p!=='Mensal'?` <small>${p==='Semestral'?'6x':'12x'}</small>`:''}</button>`).join('')}</div>
     <div class="pt">${['Sócio','Não sócio','Aluno UFPR'].map((t,i)=>`<div class="${i===0?'dest':''}"><span>${t}</span><b class="num" data-i="${i}">${BRL(PRECO_AC.Mensal[i])}</b><small>por mês</small></div>`).join('')}</div>
-    <p class="nota">Tabela 2026 publicada pela ASUFEPAR ${tbc('confirmar valores vigentes')}. Matrícula: ${BRL(55)} para sócio e ${BRL(75)} para não sócio.</p></div>`;
+    <p class="nota">Tabela 2026 publicada pela ASUFEPAR ${tbc('confirmar valores vigentes')}. Matrícula: ${BRL(55)} para sócio e ${BRL(75)} para não sócio.</p>${atual('Finanças e Planejamento','05/2026')}</div>`;
 }
 function tabelaNa(){
   const ms=Object.keys(PRECO_NA);
   return `<div class="preco-t" data-precos="na"><div class="seg" role="group" aria-label="Modalidade">${ms.map((m,i)=>`<button aria-pressed="${i===0}" data-m="${m}">${m}</button>`).join('')}</div>
     <table class="ptab"><thead><tr><th>Frequência</th><th>Sócio</th><th>Não sócio</th></tr></thead><tbody></tbody></table>
-    <p class="nota">Plano mensal, tabela 2026 publicada pela ASUFEPAR ${tbc('confirmar valores vigentes')}. Matrícula: ${BRL(55)} para sócio e ${BRL(75)} para não sócio.</p></div>`;
+    <p class="nota">Plano mensal, tabela 2026 publicada pela ASUFEPAR ${tbc('confirmar valores vigentes')}. Matrícula: ${BRL(55)} para sócio e ${BRL(75)} para não sócio.</p>${atual('Finanças e Planejamento','05/2026')}</div>`;
 }
 function faq(itens){return `<div class="faq">${itens.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`}
 
@@ -811,16 +884,17 @@ home:()=>`
   <div><b class="num">1981</b><span>ano de fundação da associação</span></div>
   <div><b class="num" data-cont="75.90" data-pre="R$ " data-dec="2">${CONFIG.mensalidade}</b><span>mensalidade do associado</span></div>
   <div><b class="num" data-cont="15">15</b><span>alunos no máximo por turma de natação</span></div>
-  <div><b class="num" data-cont="140">140</b><a href="#/estrutura--eventos" class="lnk-f">convidados no Salão II, para a sua festa</a></div>
+  <div><b class="num" data-cont="120">120</b><a href="#/estrutura--eventos" class="lnk-f">pessoas no Salão II, para a sua festa</a></div>
 </div></div></section>
 
 <section class="sec"><div class="wrap split">
   <div class="rv">${eb('Quem pode se associar')}<h2 class="h2">A associação é dos servidores da UFPR e está aberta a outros vínculos</h2>
     <div class="cats">
-      <div class="cat"><b>Associado pleno</b><p>Servidores da UFPR, ativos e aposentados, e servidores do IFPR originários da UFPR.</p></div>
-      <div class="cat"><b>Conveniado</b><p>FUNPAR, FUPEF, EBSERH, IFPR, UTFPR, APCEF/PR, AVM, parentes de 1º grau e pensionistas.</p></div>
-      <div class="cat"><b>Dependente</b><p>Família do titular, incluída na associação dele.</p></div>
-    </div></div>
+      <div class="cat"><b>Associado pleno</b><p>Servidores da UFPR, ativos e aposentados, e servidores do IFPR originários da UFPR. Podem votar e se candidatar.</p></div>
+      <div class="cat"><b>Conveniado</b><p>FUNPAR, FUPEF, EBSERH, IFPR, UTFPR, APCEF/PR, AVM, parentes de 1º grau de associados plenos e pensionistas da UFPR.</p></div>
+      <div class="cat"><b>Dependente</b><p>Cônjuge ou companheiro(a), filhos até 18 anos (até 24, se universitários) e ascendentes ou descendentes legalmente dependentes.</p></div>
+    </div>
+    <p class="muted" style="margin-top:20px;font-size:14px">Antes: baixar a proposta em PDF, imprimir, assinar e levar à secretaria. Agora: enviar por aqui e mandar os documentos pelo WhatsApp.</p></div>
   <div class="rv">${checker()}</div>
 </div></section>
 
@@ -829,9 +903,9 @@ home:()=>`
   <div class="esp rv">
     <div>${I.agua}<span><h3>Piscina térmica</h3><p>Natação, hidroginástica e hidrobike.</p></span></div>
     <div>${I.peso}<span><h3>Academia</h3><p>Musculação e sala de aulas coletivas.</p></span></div>
-    <div>${I.quadra}<span><h3>Ginásio poliesportivo</h3><p>Campeonatos internos e treinos.</p></span></div>
+    <div>${I.quadra}<span><h3>Ginásio poliesportivo</h3><p>Escolinhas de futsal, vôlei e basquete.</p></span></div>
     <div>${I.bike}<span><h3>Salas de ginástica</h3><p>Lutas, jogos e spinning.</p></span></div>
-    <a href="#/estrutura--eventos">${I.festa}<span><h3>Salões e quiosque</h3><p>Festas de 30 a 140 convidados. Consultar data</p></span></a>
+    <a href="#/estrutura--eventos">${I.festa}<span><h3>Salões e quiosque</h3><p>Festas de 30 a 120 pessoas. Consultar data</p></span></a>
     <div>${I.cafe}<span><h3>Lanchonete-café</h3><p>Para o antes e o depois do treino.</p></span></div>
   </div>
 </div></section>
@@ -871,7 +945,7 @@ academia:()=>`
 
 <section class="sec" id="horarios"><div class="wrap">
   <div class="sec-h rv"><div>${eb('Horários')}<h2 class="h2">Escolha o dia e veja as aulas com vaga</h2></div><p class="muted">As turmas coletivas têm vagas limitadas. A musculação tem acesso livre no horário da academia.</p></div>
-  <div class="rv">${grade(GRADE_AC,'gac','Grade de exemplo para o protótipo. A grade oficial é publicada e atualizada pela secretaria no painel do site.','academia')}</div>
+  <div class="rv">${grade(GRADE_AC,'gac','Grade de exemplo para o protótipo. A grade oficial é publicada e atualizada pela secretaria no painel do site.','academia')}${atual('Esportes')}</div>
 </div></section>
 
 <section class="sec alt"><div class="wrap">
@@ -892,7 +966,7 @@ academia:()=>`
   <div class="sec-h rv"><div>${eb('Como começar')}<h2 class="h2">Três passos até o primeiro treino</h2></div></div>
   <div class="steps rv">
     <div><h3 class="h3">Associe-se</h3><p>Para pagar o valor de sócio. Se já é associado, pule esta etapa.</p></div>
-    <div><h3 class="h3">Faça a matrícula</h3><p>Taxa de matrícula de ${BRL(55)} para sócio. Avaliação física ${tbc()}</p></div>
+    <div><h3 class="h3">Faça o exame físico</h3><p>Na própria sede, às terças a partir das 18h: ${BRL(50)} para sócio. Matrícula de ${BRL(55)}.</p></div>
     <div><h3 class="h3">Escolha os horários</h3><p>Monte a sua semana com musculação e as aulas que preferir.</p></div>
   </div>
 </div></section>
@@ -934,7 +1008,7 @@ natacao:()=>`
 
 <section class="sec alt" id="turmas"><div class="wrap">
   <div class="sec-h rv"><div>${eb('Turmas')}<h2 class="h2">Veja os horários e as vagas da semana</h2></div><p class="muted">Turmas com até 15 alunos. A secretaria atualiza as vagas no painel do site.</p></div>
-  <div class="rv">${grade(GRADE_NA,'gna','Grade de exemplo para o protótipo. A grade oficial é publicada e atualizada pela secretaria no painel do site.','natacao')}</div>
+  <div class="rv">${grade(GRADE_NA,'gna','Grade de exemplo para o protótipo. A grade oficial é publicada e atualizada pela secretaria no painel do site.','natacao')}${atual('Atividades Aquáticas')}</div>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -946,7 +1020,7 @@ natacao:()=>`
   <div class="sec-h rv"><div>${eb('Como começar')}<h2 class="h2">Da inscrição à primeira aula</h2></div></div>
   <div class="steps rv">
     <div><h3 class="h3">Escolha a turma</h3><p>Veja na grade o horário com vaga e peça a sua pelo formulário.</p></div>
-    <div><h3 class="h3">Associe-se e faça o exame</h3><p>Sócio paga bem menos. O exame médico é exigido para usar a piscina. ${tbc('regra a confirmar')}</p></div>
+    <div><h3 class="h3">Faça o exame dermatológico</h3><p>Na própria sede, às terças a partir das 18h: ${BRL(30)} para sócio. Matrícula de ${BRL(55)}.</p></div>
     <div><h3 class="h3">Comece a nadar</h3><p>A secretaria confirma a vaga pelo WhatsApp e você já pode ir para a aula.</p></div>
   </div>
 </div></section>
@@ -955,7 +1029,7 @@ natacao:()=>`
   <div class="rv">${eb('Dúvidas')}<h2 class="h2" style="margin-bottom:28px">Perguntas frequentes</h2>${faq([
     ['Preciso ser associado para nadar?','Não, mas compensa. Natação 2 vezes por semana custa '+BRL(148.90)+' por mês para o sócio e '+BRL(415.90)+' para quem não é sócio.'],
     ['A piscina é aquecida o ano todo?','Sim, é uma piscina térmica. A temperatura exata da água é informada pela secretaria.'],
-    ['Preciso de exame médico?','Sim, o exame médico é exigido para uso da piscina. A secretaria orienta onde fazer.'],
+    ['Preciso de exame médico?','Sim, o exame dermatológico. Ele é feito na própria sede, às terças a partir das 18h, por '+BRL(30)+' para sócio e '+BRL(35)+' para não sócio.'],
     ['A partir de que idade a criança pode fazer natação infantil?','A idade mínima é confirmada com a coordenação da natação. '+'<span class="tbc">a confirmar</span>'],
     ['E se a turma estiver cheia?','A secretaria indica a próxima turma com vaga pelo WhatsApp.']
   ])}</div>
@@ -993,10 +1067,11 @@ natacao:()=>`
 <section class="sec" id="form-sec"><div class="wrap fsplit">
   <div class="rv">${eb('Proposta de filiação')}<h2 class="h2">Leva 2 minutos</h2><p class="lead" style="margin-top:16px">A secretaria responde pelo WhatsApp. Se você for dependente, informe o nome do titular.</p>
     <div class="cats" id="quem">
-      <div class="cat"><b>Associado pleno</b><p>Servidores da UFPR, ativos e aposentados, e servidores do IFPR originários da UFPR.</p></div>
-      <div class="cat"><b>Conveniado</b><p>FUNPAR, FUPEF, EBSERH, IFPR, UTFPR, APCEF/PR, AVM, parentes de 1º grau e pensionistas.</p></div>
-      <div class="cat"><b>Dependente</b><p>Família do titular, incluída na associação dele.</p></div>
-    </div></div>
+      <div class="cat"><b>Associado pleno</b><p>Servidores da UFPR, ativos e aposentados, e servidores do IFPR originários da UFPR. Podem votar e se candidatar.</p></div>
+      <div class="cat"><b>Conveniado</b><p>FUNPAR, FUPEF, EBSERH, IFPR, UTFPR, APCEF/PR, AVM, parentes de 1º grau de associados plenos e pensionistas da UFPR.</p></div>
+      <div class="cat"><b>Dependente</b><p>Cônjuge ou companheiro(a), filhos até 18 anos (até 24, se universitários) e ascendentes ou descendentes legalmente dependentes.</p></div>
+    </div>
+    <p class="muted" style="margin-top:20px;font-size:14px">Antes: baixar a proposta em PDF, imprimir, assinar e levar à secretaria. Agora: enviar por aqui e mandar os documentos pelo WhatsApp.</p></div>
   <div class="rv" id="form">${form('as','Proposta de filiação','Seus dados ficam só com a secretaria da associação.',[...BASE,['sel','vinculo','Seu vínculo',VINC_OPTS],['txt','titular','Nome do titular','Nome do associado titular',{show:['vinculo','Dependente de associado (cônjuge ou filho)']}],['txt','lotacao','Instituição ou lotação','Ex.: Setor de Ciências da Saúde',{opt:1}],['opts','interesse','O que mais interessa a você',['Academia','Natação e hidro','Clube de Vantagens','Plano de saúde','Eventos']]],'Enviar minha proposta','lp-associe-se')}</div>
 </div></section>
 
@@ -1007,7 +1082,7 @@ natacao:()=>`
     <a href="#/academia" class="card" style="text-decoration:none">${I.peso}<h3 class="h3">Academia</h3><p>Musculação e aulas coletivas.</p></a>
     <a href="#/vantagens" class="card" style="text-decoration:none">${I.tag}<h3 class="h3">Clube de Vantagens</h3><p>Descontos em empresas parceiras.</p></a>
     <a href="#/saude" class="card" style="text-decoration:none">${I.saude}<h3 class="h3">Espaço Saúde</h3><p>Plano de saúde e exame médico.</p></a>
-    <a href="#/estrutura" class="card" style="text-decoration:none">${I.festa}<h3 class="h3">Salões para eventos</h3><p>Para festas de 30 a 140 convidados.</p></a>
+    <a href="#/estrutura" class="card" style="text-decoration:none">${I.festa}<h3 class="h3">Salões para eventos</h3><p>Para festas de 30 a 120 pessoas.</p></a>
     <a href="#/noticias" class="card" style="text-decoration:none">${I.trofeu}<h3 class="h3">Campeonatos e eventos</h3><p>Convivência com colegas e famílias.</p></a>
   </div>
 </div></section>
@@ -1022,92 +1097,114 @@ natacao:()=>`
   ])}
 </div></section>`,
 
-'quem-somos':()=>`${ph('Quem somos','A associação','Desde 1981 cuidando da qualidade de vida dos servidores da UFPR','A ASUFEPAR foi fundada em 28 de outubro de 1981 e reúne servidores, famílias e conveniados em uma sede social e esportiva no Jardim das Américas.')}
+'quem-somos':()=>`${ph('Quem somos','A associação','Desde 1981 cuidando da qualidade de vida dos servidores da UFPR','A ASUFEPAR foi fundada em 28 de outubro de 1981 por servidores da Universidade Federal do Paraná para fortalecer a união da categoria, com espaços de convivência, lazer e apoio social.')}
 <section class="sec"><div class="wrap two">
   <div class="prose">
     <h2>Missão</h2><p>Proporcionar aos associados melhoria da qualidade de vida, por meio de atividades sociais, esportivas, desenvolvimento pessoal e convênios.</p>
     <h2>Visão</h2><p>Ser referência nacional em associação de servidores públicos.</p>
-    <h2>Nossa história</h2><p>Resumo da história da associação, da fundação aos dias de hoje, com as principais conquistas da sede. ${tbc('texto a receber da diretoria')}</p>
-    <h2 id="gestao">Gestão 2024 a 2027</h2>
-    <div class="kv" style="margin-top:0"><div><b>Presidência</b><p>Nome ${tbc()}</p></div><div><b>Diretoria administrativa</b><p>Nome ${tbc()}</p></div><div><b>Diretoria de patrimônio</b><p>Nome ${tbc()}</p></div></div>
-    <h2 id="conselho">Conselho deliberativo</h2><p>Composição e papel do conselho, com os nomes dos conselheiros da gestão atual. ${tbc('lista a receber')}</p>
-    <h2 id="documentos">Estatuto e documentos</h2>
-    <ul class="docs">${[['Estatuto social','PDF'],['Regimento interno','PDF'],['Demonstrativos financeiros','PDF por ano'],['Política de privacidade e LGPD','Página'],['Projetos culturais','PDF']].map(([t,f])=>`<li><span>${I.doc}${t}</span><small class="muted">${f} · arquivo a receber</small></li>`).join('')}</ul>
+    <h2>Nossa história</h2><p>A sede administrativa e recreativa, na Rua Carlos Pradi, no Jardim das Américas, tornou-se ao longo do tempo um ponto de encontro de servidores, famílias e conveniados. ${tbc('texto completo vem do histórico atual')}</p>
+    <h2 id="gestao">Diretoria Executiva 2024-2027</h2><p style="margin-bottom:8px">Gestão "Resiliente e Avante".</p>
+    <div class="pessoas">${DIRETORIA.map(([c,n])=>`<div><b style="font-weight:500">${n}</b><span>${c}</span></div>`).join('')}</div>
+    ${atual('Comunicação e Marketing','12/05/2026')}
+    <h2 id="conselho">Conselho Deliberativo e Fiscal 2026-2029</h2><p style="margin-bottom:8px">Posse em 7 de maio de 2026.</p>
+    <div class="pessoas">${CONSELHO.tit.map(n=>`<div><b style="font-weight:500">${n}</b><span>Titular</span></div>`).join('')}${CONSELHO.sup.map(n=>`<div><b style="font-weight:500">${n}</b><span>Suplente</span></div>`).join('')}</div>
+    <h2 id="cultura">Cultura</h2><p><b>Coral Mahú</b>, aberto a todos os associados. Ensaios às quartas, das 19h às 21h.</p>
+    <h2 id="documentos">Transparência e documentos</h2><p>Estatuto, regimento, demonstrativos financeiros e atas, organizados por tipo e ano.</p>
+    <div class="docs-f" role="group" aria-label="Filtrar documentos">${['Todos','Estatuto e regimento','Demonstrativos financeiros','Atas e prestação de contas','Formulários','LGPD'].map((c,i)=>`<button class="chip" data-d="${c}" aria-pressed="${i===0}">${c}</button>`).join('')}</div>
+    <ul class="docs" id="dlist">${docsAgrupados().map(([t,n,a,sub])=>`<li data-c="${t}"><span>${I.doc}${n}${a?` <small>${a}</small>`:''}</span><small class="muted">${sub||'PDF · '+t}</small></li>`).join('')}</ul>
+    ${atual('Finanças e Planejamento')}
   </div>
-  <aside class="side"><h3>Quer fazer parte?</h3><p>Associe-se pelo site e acompanhe a filiação pelo WhatsApp.</p><a href="#/associe-se" class="btn">Quero me associar</a><a href="${CONFIG.wa}" target="_blank" rel="noopener" class="btn ghost">${I.wa} WhatsApp</a></aside>
+  <aside class="side"><h3>Quer fazer parte?</h3><p>Associe-se pelo site e acompanhe a filiação pelo WhatsApp.</p><a href="#/associe-se" class="btn">Quero me associar</a><a href="${waT('Olá! Vim pelo site da ASUFEPAR.')}" target="_blank" rel="noopener" class="btn ghost">${I.wa} WhatsApp</a></aside>
 </div></section>`,
 
-estrutura:()=>`${ph('Estrutura','Estrutura e espaços','Uma sede completa no Jardim das Américas','Piscina térmica, academia, ginásio, salas de atividades e espaços para eventos, tudo no mesmo endereço.')}
-<section class="sec"><div class="wrap two">
-  <div>
-    <div class="esp c2">
-      <div>${I.agua}<span><h3 class="h4">Piscina térmica</h3><p>Aulas de natação, hidroginástica e hidrobike. <a href="#/natacao--turmas" class="lnk">Turmas</a></p></span></div>
-      <div>${I.peso}<span><h3 class="h4">Academia</h3><p>Musculação e aulas coletivas. <a href="#/academia--horarios" class="lnk">Horários</a></p></span></div>
-      <div>${I.quadra}<span><h3 class="h4">Ginásio poliesportivo</h3><p>Campeonatos internos, treinos e eventos esportivos.</p></span></div>
-      <div>${I.bike}<span><h3 class="h4">Salas de ginástica, lutas, jogos e spinning</h3><p>Espaços para as aulas coletivas.</p></span></div>
-      <div>${I.cafe}<span><h3 class="h4">Lanchonete-café</h3><p>Lanches e café para associados e visitantes.</p></span></div>
-      <div>${I.pin}<span><h3 class="h4">Sede administrativa</h3><p>Secretaria e atendimento ao associado.</p></span></div>
-    </div>
-    <h2 class="h2" id="eventos" style="margin:72px 0 24px">Espaços para eventos</h2>
-    <div class="cards3">
-      <div class="card">${I.festa}<h3 class="h3">Salão I</h3><p>Para eventos de até 80 pessoas.</p><p class="foot num">até 80 pessoas</p><a class="lnk" href="${waT('Olá! Quero consultar uma data para o Salão I.')}" target="_blank" rel="noopener">Consultar data ${I.seta}</a></div>
-      <div class="card">${I.festa}<h3 class="h3">Salão II</h3><p>Estrutura com 35 mesas e 140 cadeiras.</p><p class="foot num">até 140 pessoas</p><a class="lnk" href="${waT('Olá! Quero consultar uma data para o Salão II.')}" target="_blank" rel="noopener">Consultar data ${I.seta}</a></div>
-      <div class="card">${I.festa}<h3 class="h3">Quiosque Otávio Archanjo de Mello</h3><p>Espaço do churrasco, para encontros menores.</p><p class="foot num">até 30 pessoas</p><a class="lnk" href="${waT('Olá! Quero consultar uma data para o quiosque.')}" target="_blank" rel="noopener">Consultar data ${I.seta}</a></div>
-    </div>
-    <p class="muted" style="margin-top:16px">Regras de locação e valores para associados e não associados ${tbc()}</p>
-  </div>
-  <aside class="side"><h3>Quer reservar um espaço?</h3><p>Consulte a data pelo WhatsApp. A secretaria confirma a disponibilidade.</p><a href="${waT('Olá! Quero consultar uma data para um evento na sede.')}" target="_blank" rel="noopener" class="btn">${I.wa} Consultar data</a><a href="#/contato" class="btn ghost">Enviar mensagem</a></aside>
-</div></section>`,
-
-saude:()=>`${ph('Espaço Saúde','Espaço Saúde','Saúde e bem-estar para o associado e a família','Plano de saúde por convênio, exame médico para as atividades e parcerias com profissionais da saúde.')}
-<section class="sec"><div class="wrap two">
-  <div class="cards3 c2">
-    <div class="card">${I.saude}<h3 class="h3">Plano de saúde</h3><p>Convênio com operadora de saúde em condições para associados. Operadora e regras ${tbc()}</p></div>
-    <div class="card">${I.doc}<h3 class="h3">Exame médico</h3><p>Exame exigido para uso da piscina e das atividades. Onde e como fazer ${tbc()}</p></div>
-    <div class="card">${I.user}<h3 class="h3">Parcerias</h3><p>Profissionais e clínicas parceiras com condições especiais.</p></div>
-    <div class="card">${I.tag}<h3 class="h3">Clube de Vantagens</h3><p>Mais descontos em saúde estão na lista de parceiros. <a href="#/vantagens" class="lnk">Ver lista</a></p></div>
-  </div>
-  <aside class="side"><h3>Dúvidas sobre o plano?</h3><p>Fale com a secretaria e receba as condições do convênio.</p><a href="${waT('Olá! Quero saber sobre o plano de saúde da ASUFEPAR.')}" target="_blank" rel="noopener" class="btn">${I.wa} Falar no WhatsApp</a><a href="#/associe-se" class="btn ghost">Quero me associar</a></aside>
-</div></section>`,
-
-vantagens:()=>`${ph('Clube de Vantagens','Clube de Vantagens','Descontos em empresas parceiras, só para associados','Apresente a sua carteirinha de associado nos parceiros e aproveite as condições do convênio.')}
+estrutura:()=>`${ph('Estrutura','Estrutura e espaços','Uma sede completa no Jardim das Américas','Piscina térmica, academia, ginásio, salas de atividades, lanchonete e espaços para eventos, tudo no mesmo endereço.')}
 <section class="sec"><div class="wrap">
-  <div class="chips" role="group" aria-label="Filtrar por categoria">${['Todos','Gastronomia','Educação','Saúde','Moda','Serviços'].map((c,i)=>`<button class="chip" data-f="${c}" aria-pressed="${i===0}">${c}</button>`).join('')}</div>
-  <div class="parc" id="parc">${PARC.map(([c,n])=>`<div class="card" data-c="${c}"><span class="cat-t">${c}</span><b>${n}</b><p>Desconto para associados ${tbc()}</p></div>`).join('')}</div>
-  <p class="muted" style="margin-top:20px">Parceiros de exemplo. A lista real é cadastrada pela secretaria no painel do site.</p>
+  <div class="esp c3">
+    <div>${I.agua}<span><h3 class="h4">Piscina térmica</h3><p>Natação, hidroginástica e hidrobike. <a href="#/natacao--turmas" class="lnk">Turmas</a></p></span></div>
+    <div>${I.peso}<span><h3 class="h4">Academia</h3><p>Musculação e aulas coletivas. <a href="#/academia--horarios" class="lnk">Horários</a></p></span></div>
+    <div>${I.quadra}<span><h3 class="h4">Ginásio poliesportivo</h3><p>Escolinhas de futsal, vôlei e basquete, crossfut e locação para equipes.</p></span></div>
+    <div>${I.alonga}<span><h3 class="h4">Salas de ginástica, lutas, jogos e spinning</h3><p>Alongamento, Q30, GAP, pilates solo e spinning.</p></span></div>
+    <div>${I.cafe}<span><h3 class="h4">Lanchonete Let's Four Coffee</h3><p>Café, lanches, almoço e espetinhos.</p></span></div>
+    <div>${I.pin}<span><h3 class="h4">Sede administrativa</h3><p>Secretaria e atendimento ao associado.</p></span></div>
+  </div>
+</div></section>
+<section class="sec alt" id="eventos"><div class="wrap two">
+  <div>
+    ${eb('Espaços para eventos')}<h2 class="h2" style="margin-bottom:24px">Salões e quiosque para a sua festa</h2>
+    <div class="preco-t" data-reserva>
+      <div class="seg" role="group" aria-label="Categoria">${RESERVA.cats.map((c,i)=>`<button aria-pressed="${i===0}" data-rc="${i}">${c}</button>`).join('')}</div>
+      <table class="res-t"><thead><tr><th>Espaço</th><th>Sem louça</th><th>Com louça</th></tr></thead><tbody></tbody></table>
+      <p class="nota">Salões: sexta e sábado, das 11h às 2h; domingo a quinta, das 11h às 23h. Quiosque: todos os dias, das 9h às 23h. Mesa de sinuca no Salão II: ${BRL(160)}. Tabela 2026 publicada pela ASUFEPAR ${tbc('confirmar vigência')}</p>
+      ${atual('Patrimônio','05/2026')}
+    </div>
+  </div>
+  <aside class="side"><h3>Quer reservar?</h3><p>Consulte a data pelo WhatsApp. A secretaria confirma a disponibilidade e a reserva.</p><a href="${waT('Olá! Quero consultar uma data para um evento na sede.')}" target="_blank" rel="noopener" class="btn">${I.wa} Consultar data</a><a href="#/contato" class="btn ghost">Enviar mensagem</a></aside>
+</div></section>`,
+
+saude:()=>`${ph('Espaço Saúde','Espaço Saúde','Saúde e bem-estar para o associado e a família','Profissionais de saúde na própria sede, exames para as atividades e planos de saúde com condições para associados.')}
+<section class="sec"><div class="wrap">
+  <div class="sec-h"><div>${eb('Atendimentos na sede')}<h2 class="h2">Cuidado completo em um só lugar</h2></div></div>
+  <div class="svc">${SAUDE.map(([t,p,h])=>`<div><b>${t}</b><span>${p}</span><small>${h}</small></div>`).join('')}</div>
+  ${atual('Saúde e Bem-Estar')}
+</div></section>
+<section class="sec alt" id="exames"><div class="wrap two">
+  <div>
+    ${eb('Exames para as atividades')}<h2 class="h2" style="margin-bottom:24px">Faça o exame aqui mesmo, às terças</h2>
+    <table class="ptab"><thead><tr><th>Exame</th><th>Sócio</th><th>Não sócio</th></tr></thead><tbody>
+      <tr><td>Dermatológico<small class="muted" style="display:block;font-size:13px">para usar as piscinas</small></td><td class="num dest">${BRL(30)}</td><td class="num">${BRL(35)}</td></tr>
+      <tr><td>Físico<small class="muted" style="display:block;font-size:13px">para usar a academia</small></td><td class="num dest">${BRL(50)}</td><td class="num">${BRL(55)}</td></tr>
+    </tbody></table>
+    <p class="muted" style="margin-top:16px;font-size:14px">Terças, a partir das 18h ${tbc('hoje o site informa fim às 19h e às 19h30')}. Agendamento pelo WhatsApp ou na secretaria, confirmado com o pagamento (PIX ou caixa).</p>
+    <h2 class="h3" style="margin:40px 0 12px">Planos de saúde para associados</h2>
+    <ul class="docs">${[['Hapvida Clinipam','Corretor parceiro'],['SulAmérica e MedSenior','Extramed e corretora parceira']].map(([a,b])=>`<li><span>${I.saude}${a}</span><small class="muted">${b}</small></li>`).join('')}</ul>
+    ${atual('Saúde e Bem-Estar')}
+  </div>
+  <aside class="side"><h3>Agendar exame ou atendimento</h3><p>A secretaria marca o horário e confirma pelo WhatsApp.</p><a href="${waT('Olá! Quero agendar um exame ou atendimento no Espaço Saúde.')}" target="_blank" rel="noopener" class="btn">${I.wa} Agendar</a><a href="#/associe-se" class="btn ghost">Quero me associar</a></aside>
+</div></section>`,
+
+vantagens:()=>`${ph('Clube de Vantagens','Clube de Vantagens e parcerias','Descontos e convênios para associados, num só lugar','Hoje os parceiros estão divididos em três páginas. Aqui ficam juntos, por categoria, com o desconto de cada um.')}
+<section class="sec"><div class="wrap">
+  <div class="busca"><input type="search" id="pbusca" placeholder="Buscar parceiro ou serviço" aria-label="Buscar parceiro ou serviço"></div>
+  <div class="chips" role="group" aria-label="Filtrar por categoria">${['Todos','Gastronomia','Educação','Saúde e bem-estar','Serviços','Associações conveniadas'].map((c,i)=>`<button class="chip" data-f="${c}" aria-pressed="${i===0}">${c}</button>`).join('')}</div>
+  <div class="parc" id="parc">${PARC.map(([c,n,d,l])=>`<div class="card" data-c="${c}"><span class="cat-t">${c}</span><b>${n}</b><p>${d}</p>${l?`<small>${l}</small>`:''}</div>`).join('')}</div>
+  <p class="empty" id="pvazio2" hidden>Nenhum parceiro encontrado. Tente outra palavra ou categoria.</p>
+  ${atual('Social')}
 </div></section>
 <section class="sec alt"><div class="wrap split">
   <div>${eb('Para empresas')}<h2 class="h2">Sua empresa quer ser parceira?</h2><p class="lead" style="margin-top:16px">Ofereça condições aos associados e apareça para a comunidade de servidores da UFPR.</p></div>
   <div class="actions" style="align-self:center"><a href="#/contato" class="btn">Quero ser parceiro ${I.seta}</a></div>
 </div></section>`,
 
-contato:()=>`${ph('Contato','Contato','Fale com a secretaria da ASUFEPAR','Atendimento por WhatsApp, telefone e e-mail. Para a filiação, use o formulário de associe-se.')}
+contato:()=>`${ph('Contato','Contato','Fale com a secretaria da ASUFEPAR','Atendimento por WhatsApp, telefone e e-mail. Escolha o setor e a mensagem chega direto a quem resolve.')}
 <section class="sec"><div class="wrap two">
   <div>
-    <div class="cards3 c2" style="margin-bottom:32px">
-      <a class="card" href="${CONFIG.wa}" target="_blank" rel="noopener" style="text-decoration:none">${I.wa.replace('<svg','<svg class="ico"')}<h3 class="h3">WhatsApp e telefone</h3><p class="num">${CONFIG.fone}</p></a>
-      <a class="card" href="mailto:${CONFIG.email}" style="text-decoration:none">${I.mail}<h3 class="h3">E-mail</h3><p>${CONFIG.email}</p></a>
+    <div class="cards3 c2" style="margin-bottom:24px">
+      <a class="card" href="${waT('Olá! Vim pelo site da ASUFEPAR.')}" target="_blank" rel="noopener" style="text-decoration:none">${I.wa.replace('<svg','<svg class="ico"')}<h3 class="h3">WhatsApp e telefone</h3><p class="num">${CONFIG.fone}</p></a>
       <div class="card">${I.pin}<h3 class="h3">Endereço</h3><p>${CONFIG.endereco}</p></div>
-      <div class="card">${I.relogio}<h3 class="h3">Horário de atendimento</h3><p>Secretaria ${tbc()}</p></div>
     </div>
-    <div class="foto" style="aspect-ratio:16/7;background:var(--s2)" role="img" aria-label="Mapa da sede"><svg viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="350" fill="#DDE3EE"/><path d="M0 120h800M0 250h800M180 0v350M520 0v350M60 0l300 350" stroke="#fff" stroke-width="14"/><path d="M0 60h800M380 0v350" stroke="#fff" stroke-width="6"/><circle cx="520" cy="160" r="12" fill="#2F2C8F"/><circle cx="520" cy="160" r="26" fill="none" stroke="#2F2C8F" stroke-opacity=".35" stroke-width="4"/></svg><figcaption>Mapa do Google entra aqui</figcaption></div>
+    <h2 class="h3" style="margin-bottom:8px">E-mail por assunto</h2>
+    <ul class="docs" style="margin-bottom:24px">${CONTATOS.map(([a,e])=>`<li><span>${I.mail}${a}</span><a class="lnk" href="mailto:${e}">${e}</a></li>`).join('')}</ul>
+    <p class="muted" style="font-size:14px;margin-bottom:24px">Horário da secretaria ${tbc()}</p>
+    <div class="foto" style="aspect-ratio:16/7;background:var(--s2)" role="img" aria-label="Mapa da sede"><svg viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="350" style="fill:var(--s2)"/><path d="M0 120h800M0 250h800M180 0v350M520 0v350M60 0l300 350" style="stroke:var(--bg)" stroke-width="14"/><path d="M0 60h800M380 0v350" style="stroke:var(--bg)" stroke-width="6"/><circle cx="520" cy="160" r="12" fill="#2F2C8F"/><circle cx="520" cy="160" r="26" fill="none" stroke="#2F2C8F" stroke-opacity=".35" stroke-width="4"/></svg><figcaption>Mapa do Google entra aqui</figcaption></div>
+    <p style="margin-top:20px;font-size:14px" class="muted">Links úteis: UFPR, PROGEPE, SIAPENET, APUFPR, SINDITEST, FASUBRA, ANDIFES.</p>
   </div>
-  <div id="form">${form('ct','Envie uma mensagem','A secretaria responde em horário de atendimento.',[...BASE,['sel','assunto','Assunto',['Filiação','Academia','Natação e hidro','Reserva de espaço','Clube de Vantagens','Outro assunto']],['txt','data','Data desejada','dd/mm/aaaa',{opt:1,show:['assunto','Reserva de espaço']}],['sel','convidados','Número de convidados',['Até 30','De 31 a 80','De 81 a 140'],{opt:1,show:['assunto','Reserva de espaço']}],['area','mensagem','Mensagem','Conte como podemos ajudar']],'Enviar mensagem','contato')}</div>
+  <div id="form">${form('ct','Envie uma mensagem','A mensagem vai para o setor do assunto escolhido.',[...BASE,['sel','assunto','Assunto',['Filiação','Academia','Natação e hidro','Reserva de espaço','Espaço Saúde','Clube de Vantagens','Outro assunto']],['txt','data','Data desejada','dd/mm/aaaa',{opt:1,show:['assunto','Reserva de espaço']}],['sel','convidados','Número de convidados',['Até 30','De 31 a 80','De 81 a 120'],{opt:1,show:['assunto','Reserva de espaço']}],['area','mensagem','Mensagem','Conte como podemos ajudar']],'Enviar mensagem','contato')}</div>
 </div></section>`,
 
-noticias:()=>`${ph('Notícias','Notícias','Notícias, eventos e campeonatos da associação','O jornal da ASUFEPAR, agora no site e atualizado pela própria secretaria.')}
+noticias:()=>`${ph('Notícias','Notícias','Notícias, eventos e avisos da associação','O jornal da ASUFEPAR, agora no site, organizado por categoria e atualizado pela própria secretaria.')}
 <section class="sec"><div class="wrap">
-  <div class="chips" role="group" aria-label="Filtrar por categoria">${['Todas','Eventos','Campeonatos','Avisos','Associação','Clube de Vantagens'].map((c,i)=>`<button class="chip" data-p="${c}" aria-pressed="${i===0}">${c}</button>`).join('')}</div>
+  <div class="busca"><input type="search" id="nbusca" placeholder="Buscar notícia" aria-label="Buscar notícia"><select id="nano" aria-label="Ano"><option value="">Todos os anos</option><option>2026</option><option>2025</option></select></div>
+  <div class="chips" role="group" aria-label="Filtrar por categoria">${CATS_N.map((c,i)=>`<button class="chip" data-p="${c}" aria-pressed="${i===0}">${c}</button>`).join('')}</div>
   <div class="posts" id="plist">${POSTS.map((p,i)=>postCard(p,i)).join('')}</div>
-  <p class="muted" style="margin-top:20px;font-size:14px">Notícias de exemplo para o protótipo</p>
-  <p class="empty" id="pvazio" hidden>Nenhuma notícia nesta categoria por enquanto.</p>
+  <p class="empty" id="pvazio" hidden>Nenhuma notícia encontrada.</p>
+  <p class="muted" style="margin-top:20px;font-size:14px">Títulos e datas das notícias recentes do site atual. As notícias de anos anteriores ficam no arquivo, por ano.</p>
 </div></section>`,
 
-noticia:()=>`<article><section class="ph-h"><div class="wrap" style="max-width:760px"><p class="crumb"><a href="#/home">Início</a> / <a href="#/noticias">Notícias</a> / Eventos</p><p class="muted" style="margin-bottom:12px">Eventos · ${POSTS[0][3]}</p><h1 class="h1" style="font-size:44px">${POSTS[0][1]}</h1><p class="lead">${POSTS[0][2]}</p></div></section>
+noticia:()=>`<article><section class="ph-h"><div class="wrap" style="max-width:760px"><p class="crumb"><a href="#/home">Início</a> / <a href="#/noticias">Notícias</a> / ${POSTS[0][0]}</p><p class="muted" style="margin-bottom:12px">${POSTS[0][0]} · ${POSTS[0][3]}</p><h1 class="h1" style="font-size:44px">${POSTS[0][1]}</h1><p class="lead">${POSTS[0][2]}</p></div></section>
 <section class="sec"><div class="wrap prose" style="max-width:760px">
-  <div class="foto" style="aspect-ratio:16/8;margin-bottom:32px">${piscina('p')}<figcaption>Foto do evento</figcaption></div>
-  <p>Este é o modelo de notícia do novo site. A secretaria publica textos, fotos e vídeos pelo painel, sem depender de programador, e cada notícia fica organizada por categoria.</p>
-  <h2>Como participar</h2><p>Associados e dependentes garantem os convites na secretaria ou pelo WhatsApp. Texto de exemplo para o protótipo.</p>
+  <div class="foto" style="aspect-ratio:16/8;margin-bottom:32px">${piscina('p','100 100 400 280')}<figcaption>Foto da notícia</figcaption></div>
+  <p>Modelo de notícia do novo site. A secretaria publica texto, fotos, vídeos e anexos (edital, pauta, ata) pelo painel, sempre com categoria, data e imagem.</p>
+  <ul class="docs" style="margin:24px 0"><li><span>${I.doc}Edital de convocação</span><small class="muted">PDF · anexo da notícia</small></li></ul>
   <p style="margin-top:32px"><a href="#/noticias" class="lnk">Voltar para notícias ${I.seta}</a></p>
 </div></section></article>`,
 
@@ -1121,7 +1218,7 @@ privacidade:()=>`${ph('Política de Privacidade','LGPD','Política de Privacidad
 
 '404':()=>`<section class="ok"><div class="wrap"><h1 class="h2">Página não encontrada</h1><p class="lead">O endereço pode ter mudado no novo site. Comece pelo início ou fale com a secretaria.</p><div class="actions"><a href="#/home" class="btn">Ir para o início</a><a href="#/contato" class="btn ghost">Contato</a></div></div></section>`
 };
-function postCard([c,t,r,d],i){return `<a href="#/noticia" class="post" data-c="${c}"><div class="ph tp"><b>${c}</b><span>Foto da notícia</span></div><p class="meta"><span>${c}</span><span>·</span><time>${d}</time></p><h3>${t}</h3><p>${r}</p></a>`}
+function postCard([c,t,r,d],i){return `<a href="#/noticia" class="post" data-c="${c}" data-a="${d.slice(-4)}"><div class="ph tp"><b>${c}</b><span>Foto da notícia</span></div><p class="meta"><span>${c}</span><span>·</span><time>${d}</time></p><h3>${t}</h3><p>${r}</p></a>`}
 
 /* ================== Roteador ================== */
 const SC = document.getElementById('scroller'), SITE = document.getElementById('site');
@@ -1152,7 +1249,16 @@ function bind(){
     tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;let n=d?(i+d+tabs.length)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(n>=0){e.preventDefault();sel(n);tabs[n].focus()}}})});
   /* filtros: parceiros e notícias */
   const fch=$$('[data-f]',SITE); fch.forEach(b=>b.onclick=()=>{fch.forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#parc .card',SITE).forEach(c=>c.hidden=b.dataset.f!=='Todos'&&c.dataset.c!==b.dataset.f)});
-  const pch=$$('[data-p]',SITE); pch.forEach(b=>b.onclick=()=>{pch.forEach(x=>x.setAttribute('aria-pressed',x===b));let n=0;$$('#plist .post',SITE).forEach(c=>{const v=b.dataset.p==='Todas'||c.dataset.c===b.dataset.p;c.hidden=!v;if(v)n++});$('#pvazio',SITE).hidden=n>0});
+  /* notícias: categoria + busca + ano */
+  const pch=$$('[data-p]',SITE),nb=$('#nbusca',SITE),na=$('#nano',SITE); let catN='Todas';
+  const fn=()=>{let n=0;const q=(nb&&nb.value||'').toLowerCase();$$('#plist .post',SITE).forEach(c=>{const v=(catN==='Todas'||c.dataset.c===catN)&&(!q||c.textContent.toLowerCase().includes(q))&&(!na||!na.value||c.dataset.a===na.value);c.hidden=!v;if(v)n++});const e=$('#pvazio',SITE);if(e)e.hidden=n>0};
+  pch.forEach(b=>b.onclick=()=>{pch.forEach(x=>x.setAttribute('aria-pressed',x===b));catN=b.dataset.p;fn()}); if(nb){nb.oninput=fn;na.onchange=fn}
+  /* parceiros: busca */
+  const pb=$('#pbusca',SITE); if(pb){pb.oninput=()=>{const q=pb.value.toLowerCase(),cat=($('[data-f][aria-pressed=true]',SITE)||{}).dataset;let n=0;$$('#parc .card',SITE).forEach(c=>{const v=(!cat||cat.f==='Todos'||c.dataset.c===cat.f)&&c.textContent.toLowerCase().includes(q);c.hidden=!v;if(v)n++});$('#pvazio2',SITE).hidden=n>0}; $$('[data-f]',SITE).forEach(b=>b.addEventListener('click',()=>{setTimeout(()=>pb.oninput(),0)}))}
+  /* documentos: filtro por tipo */
+  const dch=$$('[data-d]',SITE); dch.forEach(b=>b.onclick=()=>{dch.forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#dlist li',SITE).forEach(l=>l.hidden=b.dataset.d!=='Todos'&&l.dataset.c!==b.dataset.d)});
+  /* reservas: categoria */
+  const rv=$('[data-reserva]',SITE); if(rv){const tb=$('tbody',rv),bs=$$('[data-rc]',rv);const up=k=>{tb.innerHTML=RESERVA.esp.map(([n,d,v])=>{const p=v[k];return `<tr><td><b style="font-weight:600">${n}</b><small>${d}</small></td><td class="num">${BRL(p[0])}</td><td class="num">${p[1]?BRL(p[1]):'Valor único'}</td></tr>`}).join('')};bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));up(+b.dataset.rc);anima(()=>gsap.from($$('tr',tb),{opacity:0,x:-8,duration:.3,stagger:.05}))});up(0)}
   /* menu mobile */
   const bu=$('#burger',SITE), mn=$('#mnav',SITE);
   if(bu){bu.onclick=()=>{mn.classList.add('on');bu.setAttribute('aria-expanded','true');$('#mclose',SITE).focus()};
@@ -1245,7 +1351,7 @@ addEventListener('hashchange',render);
 const stage=$('#stage');
 $$('[data-dev]').forEach(b=>b.onclick=()=>{stage.classList.toggle('mob',b.dataset.dev==='m');$$('[data-dev]').forEach(x=>x.setAttribute('aria-pressed',x===b));setTimeout(()=>ScrollTrigger.refresh(),50)});
 $$('[data-dir]').forEach(b=>b.onclick=()=>{SITE.classList.toggle('b',b.dataset.dir==='b');$$('[data-dir]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-$('#mapa-l').innerHTML=PAGES.map(([r,t,tipo])=>`<li><a href="#/${r}">${t}</a><small>${tipo}</small></li>`).join('');
+$('#mapa-l').innerHTML=PAGES.map(([r,t,tipo,vem])=>`<li><span><a href="#/${r}">${t}</a>${vem?`<em class="vem">Recebe do site atual: ${vem}</em>`:''}</span><small>${tipo}</small></li>`).join('')+`<li class="mapa-rod"><span>44 páginas e 500 notícias do site atual reorganizadas em 9 páginas e o blog. Páginas vazias e sobras do tema (8) saem.</span></li>`;
 $('#bmapa').onclick=()=>$('#mapa').classList.add('on');
 $('#mapa-x').onclick=()=>$('#mapa').classList.remove('on');
 $$('#mapa a').forEach(a=>a.addEventListener('click',()=>$('#mapa').classList.remove('on')));
